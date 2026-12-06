@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { extname, join } from "node:path";
-import { defineConfig } from "vite";
+import { mergeConfig } from "vite";
+import webConfig from "./vite.config.js";
 import { viteSingleFile } from "vite-plugin-singlefile";
 import { strToU8, zipSync } from "fflate";
 
@@ -30,10 +31,10 @@ for (const dir of ["textures", "views"]) {
   }
 }
 
-export default defineConfig({
+export default mergeConfig(webConfig, {
   define: { __VILLA_OFFLINE_MEDIA__: JSON.stringify(images) },
   build: {
-    outDir: "build/offline",
+    outDir: "../build/offline",
     copyPublicDir: false,
     modulePreload: false,
   },

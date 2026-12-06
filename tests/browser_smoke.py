@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.getElementById('loading').hidden")
     # Advance the actual controllers deterministically, independently of software-GPU speed.
     page.evaluate("""async () => {
-      const entry = [...document.scripts].find(s=>s.src.includes('/src/main.js'));
+      const entry = [...document.scripts].find(s=>s.src && new URL(s.src).pathname.endsWith('/main.js'));
       window.a = (await import(entry.src)).app;
       a.renderer.setAnimationLoop(null);
       window.tick = secs => { for(let i=0;i<Math.ceil(secs*30);i++) a.step(1/30); };

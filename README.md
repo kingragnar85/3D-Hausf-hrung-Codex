@@ -2,6 +2,12 @@
 
 Eine begehbare mediterrane Villa mit zwei Geschossen, Garage, Poolgarten und gemeinsamem Balkon. Die Besichtigung läuft in einem Browser mit WebGL 2. Die Villa ist als Offline-Download und als statischer Webbuild verfügbar.
 
+## Online besichtigen
+
+[Hausführung auf GitHub Pages öffnen](https://kingragnar85.github.io/3D-Hausf-hrung-Codex/)
+
+GitHub Pages veröffentlicht den Stammordner von `main`. Seine `index.html` führt zum eingecheckten Produktionsbuild in `dist/`. Der Einstieg für Vite liegt in `src/index.html`. Nach Änderungen an der Anwendung `npm run build` ausführen und den aktualisierten Ordner `dist/` mit einchecken.
+
 ## Per Doppelklick starten
 
 [Villa-Kreta-Offline.zip herunterladen](https://github.com/kingragnar85/3D-Hausf-hrung-Codex/raw/refs/heads/main/downloads/Villa-Kreta-Offline.zip), vollständig entpacken und im entpackten Ordner **index.html** per Doppelklick im Browser öffnen. Die HTML-Datei enthält die Anwendung, alle Bilder und Texturen, das Küstenpanorama und die Schriften. Für diese Ausgabe genügt ein Browser mit WebGL 2.
