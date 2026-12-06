@@ -26,7 +26,7 @@ import move from "lucide-static/icons/move.svg?raw";
 import mouse_pointer_2 from "lucide-static/icons/mouse-pointer-2.svg?raw";
 import scan from "lucide-static/icons/scan.svg?raw";
 import { views } from "./stations.js";
-import { BASE } from "./world.js";
+import { assetUrl } from "./asset-url.js";
 const icons = {
   "map-pin": map_pin,
   play: play,
@@ -72,6 +72,10 @@ export function createUI(actions) {
       );
     });
   }
+  function viewImage(view) {
+    const image = night && view.nightImage ? view.nightImage : view.image;
+    return assetUrl("views/" + image + ".webp");
+  }
   function renderViews() {
     const items = views.filter((v) => group === "Alle" || v.group === group);
     el("view-list").innerHTML = items
@@ -82,10 +86,8 @@ export function createUI(actions) {
           '" aria-current="' +
           (active === v.id) +
           '"><img alt="" src="' +
-          BASE +
-          "views/" +
-          (night && v.nightImage ? v.nightImage : v.image) +
-          '.webp"><b>' +
+          viewImage(v) +
+          '"><b>' +
           v.name +
           "</b></button>",
       )
@@ -265,9 +267,7 @@ export function createUI(actions) {
         const image = el("view-list").querySelector(
           '[data-id="' + v.id + '"] img',
         );
-        if (image)
-          image.src =
-            BASE + "views/" + (night ? v.nightImage : v.image) + ".webp";
+        if (image) image.src = viewImage(v);
       }
     }
     active = viewId;

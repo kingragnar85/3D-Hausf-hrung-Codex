@@ -1,11 +1,11 @@
 import * as T from "three";
 import { indirectLighting } from "./material-light.js";
-import { BASE } from "./world.js";
+import { assetUrl } from "./asset-url.js";
 
 export function lighting(w, water, manager) {
   const scene = w.scene;
   const panorama = new T.TextureLoader(manager).load(
-    BASE + "textures/crete.webp",
+    assetUrl("textures/crete.webp"),
   );
   panorama.colorSpace = T.SRGBColorSpace;
   panorama.wrapS = T.RepeatWrapping;

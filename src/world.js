@@ -1,9 +1,9 @@
+import { assetUrl } from "./asset-url.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 export const FLOOR = 3.25;
-export const BASE = import.meta.env?.BASE_URL || "./";
 const cube = new T.BoxGeometry(1, 1, 1);
 const round = new RoundedBoxGeometry(1, 1, 1, 2, 0.1);
 const sphere = new T.SphereGeometry(0.5, 16, 12);
@@ -86,7 +86,7 @@ export function createWorld(scene, manager) {
     const m = new T.MeshStandardMaterial({ color, roughness: 0.82 });
     mats[name] = m;
     if (texture) {
-      const map = texLoader.load(BASE + "textures/" + texture + ".jpg");
+      const map = texLoader.load(assetUrl("textures/" + texture + ".jpg"));
       map.wrapS = map.wrapT = T.RepeatWrapping;
       map.colorSpace = T.SRGBColorSpace;
       map.anisotropy = 4;
@@ -99,7 +99,7 @@ export function createWorld(scene, manager) {
     ["grove", "grove"],
   ]) {
     const map = texLoader.load(
-      BASE + "textures/" + file + (file === "grove" ? ".webp" : ".png"),
+      assetUrl("textures/" + file + (file === "grove" ? ".webp" : ".png")),
     );
     map.colorSpace = T.SRGBColorSpace;
     mats[name] = new T.MeshStandardMaterial({

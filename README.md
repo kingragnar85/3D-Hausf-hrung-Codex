@@ -1,8 +1,14 @@
 # Villa Kreta
 
-Eine begehbare mediterrane Villa mit zwei Geschossen, Garage, Poolgarten und gemeinsamem Balkon. Die Besichtigung läuft in einem Browser mit WebGL 2. Modell, Materialien, Schriften, Vorschaubilder und Küstenpanorama werden vom selben Webserver geladen.
+Eine begehbare mediterrane Villa mit zwei Geschossen, Garage, Poolgarten und gemeinsamem Balkon. Die Besichtigung läuft in einem Browser mit WebGL 2. Die Villa ist als Offline-Download und als statischer Webbuild verfügbar.
 
-## Start
+## Per Doppelklick starten
+
+[Villa-Kreta-Offline.zip herunterladen](https://github.com/kingragnar85/3D-Hausf-hrung-Codex/raw/refs/heads/main/downloads/Villa-Kreta-Offline.zip), vollständig entpacken und im entpackten Ordner **index.html** per Doppelklick im Browser öffnen. Die HTML-Datei enthält die Anwendung, alle Bilder und Texturen, das Küstenpanorama und die Schriften. Für diese Ausgabe genügt ein Browser mit WebGL 2.
+
+Mit `npm run build:offline` nach `npm ci` lässt sich dieselbe ZIP im Ordner `build/offline/` neu erzeugen.
+
+## Für die Entwicklung starten
 
 Im Projektordner mit Node.js 22.12 oder neuer und npm ausführen.
 
@@ -65,6 +71,8 @@ Die Nummer vor der Dateiendung bezeichnet den Upload. Für die Modellierung war 
 - `public/` enthält lokale Texturen, das Küstenpanorama, Ansichten und Lizenztexte. Die Architektur ist ein räumliches Modell auf Basis der Referenzen. Die Zeichnungen und Maße wurden für den Rundgang abgeleitet.
 
 ## Geprüft
+
+`python3 tests/offline_smoke.py` öffnet die HTML-Datei aus der erzeugten ZIP bei abgeschaltetem Netzwerk. Für die Cloud-Prüfung mit gesperrten lokalen Dateiadressen gibt es `--isolated-document`. Dieser Modus lädt denselben Dateiinhalt in einem isolierten Browserdokument ohne Zugriff auf benachbarte Dateien. Geprüft werden 3D-Start, alle 13 Vorschaubilder, eingebettete Schrift, Nachtmodus, Raumwechsel und Demo-Start/-Stopp. Zusätzliche Datei- oder Netzwerkabrufe lassen den Test fehlschlagen.
 
 Fünf Node-Tests prüfen Standpunkte, Durchgänge, Türzustände, Sperrflächen und die vollständige Demoroute. Die Browserprüfung nutzt Chromium 156 mit SwiftShader unter Linux. Geprüft wurden Maus- und Knopfsteuerung, Bodenziele, Ja/Nein-Dialoge, alle 22 Bauteile, alle Raumstandpunkte, beide Treppenübergänge, Demo bis zum Ende sowie Abbrüche an verschiedenen Stationen. Eine eigene Prüfung lädt den statischen Build unter `/villa/`, prüft lokale Ressourcen, Tag/Nacht, Vollbild einschließlich Escape und eine Größenänderung.
 
