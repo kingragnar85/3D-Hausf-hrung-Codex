@@ -1,0 +1,99 @@
+import * as T from "three";
+import { indirectLighting } from "./material-light.js";
+import { BASE } from "./world.js";
+
+export function lighting(w, water, manager) {
+  const scene = w.scene;
+  const panorama = new T.TextureLoader(manager).load(
+    BASE + "textures/crete.webp",
+  );
+  panorama.colorSpace = T.SRGBColorSpace;
+  panorama.wrapS = T.RepeatWrapping;
+  const hemi = new T.HemisphereLight(0xfff3dc, 0xc0ad8e, 1.8);
+  const sun = new T.DirectionalLight(0xffe6bb, 3);
+  sun.position.set(-14, 22, 12);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, {
+    left: -22,
+    right: 22,
+    top: 21,
+    bottom: -21,
+    near: 1,
+    far: 78,
+  });
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.00022;
+  sun.shadow.normalBias = 0.023;
+  scene.add(hemi, sun);
+  scene.fog = new T.FogExp2(0xc3d3cc, 0.009);
+  const sky = new T.Mesh(
+    new T.SphereGeometry(460, 48, 20),
+    new T.ShaderMaterial({
+      side: T.BackSide,
+      depthWrite: false,
+      uniforms: { night: { value: 0 }, panorama: { value: panorama } },
+      vertexShader:
+        "varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader: `varying vec3 dir;uniform float night;uniform sampler2D panorama;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+      void main(){vec3 d=normalize(dir);float h=max(0.,d.y);
+      vec2 uv=vec2(atan(d.z,d.x)/6.2831853+.90,asin(clamp(d.y,-1.,1.))/3.14159265+.54);
+      vec3 day=texture2D(panorama,uv).rgb;
+      vec3 dark=day*vec3(.066,.104,.18)+vec3(.006,.011,.025);
+      float star=step(.9988,hash(floor(d.xz/(h+.65)*620.)))*smoothstep(.04,.44,h);
+      gl_FragColor=vec4(mix(day,dark+vec3(star*.65),night),1.);
+      #include <colorspace_fragment>
+      }`,
+    }),
+  );
+  scene.add(sky);
+  const warm = indirectLighting(w);
+  const lamps = Array.from({ length: 4 }, () => {
+    const l = new T.PointLight(0xffc183, 0, 9, 2);
+    scene.add(l);
+    return l;
+  });
+  let current = 0,
+    t = 0,
+    lastSort = -10;
+  let ranked = [];
+  function tick(dt, target, camera) {
+    current +=
+      Math.sign(target - current) *
+      Math.min(Math.abs(target - current), dt * 0.56);
+    warm.value = current;
+    t += dt;
+    water.time.value = t;
+    water.night.value = current;
+    sky.material.uniforms.night.value = current;
+    sun.intensity = 2.18 * (1 - current) + 0.31 * current;
+    hemi.intensity = 1.28 * (1 - current) + 0.74 * current;
+    sun.color.set(0xffebce).lerp(new T.Color(0xc2d6ff), current);
+    hemi.color.set(0xfff3de).lerp(new T.Color(0xa6bdde), current);
+    hemi.groundColor.set(0xb7aa96).lerp(new T.Color(0x9b816d), current);
+    scene.fog.color.set(0xc5d4ce).lerp(new T.Color(0x26374d), current);
+    w.mats.glow.emissiveIntensity = 0.2 + current * 3.1;
+    w.mats.aqua.emissiveIntensity = 0.2 + current * 2.3;
+    if (t - lastSort > 0.24 || !ranked.length) {
+      lastSort = t;
+      ranked = [...w.fixtures]
+        .sort((a, b) => score(a) - score(b))
+        .slice(0, lamps.length);
+      function score(f) {
+        return (
+          (camera.position.x - f[0]) ** 2 +
+          (camera.position.z - f[2]) ** 2 +
+          4 * (camera.position.y - f[1]) ** 2
+        );
+      }
+    }
+    lamps.forEach((l, i) => {
+      const a = ranked[i];
+      if (a) {
+        l.position.set(a[0], a[1], a[2]);
+        l.intensity = a[3] * (0.1 + current * 2.35);
+      }
+    });
+  }
+  return { tick };
+}

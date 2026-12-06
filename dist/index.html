@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#122625" />
+    <title>Villa Kreta · Virtuelle Hausführung</title>
+    <link rel="icon" type="image/svg+xml" href="./villa.svg" />
+    <script type="module" crossorigin src="./assets/index-B7HaiiD3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNddmKuU.css">
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <div class="brand">
+          <img src="./villa.svg" alt="" />
+          <div>
+            <strong>Villa Kreta</strong><small>Virtuelle Hausführung</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="leave" hidden>
+            <i data-lucide="door-open"></i><span>Haus verlassen</span>
+          </button>
+          <div class="segment" aria-label="Beleuchtung">
+            <button id="day" aria-pressed="true">
+              <i data-lucide="sun"></i>Tag</button
+            ><button id="night" aria-pressed="false">
+              <i data-lucide="moon"></i>Nacht
+            </button>
+          </div>
+          <button id="demo">
+            <i data-lucide="play"></i><span>Demo-Rundgang starten</span>
+          </button>
+          <span class="divider"></span
+          ><button
+            class="icon"
+            id="full"
+            aria-label="Vollbild einschalten"
+            title="Vollbild einschalten"
+          >
+            <i data-lucide="maximize"></i>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            aria-label="Steuerung und Hilfe"
+            title="Steuerung und Hilfe"
+          >
+            <i data-lucide="circle-help"></i>
+          </button>
+        </div>
+      </header>
+      <section id="stage" aria-label="Interaktive 3D-Ansicht">
+        <canvas id="canvas" aria-label="Villa in 3D"></canvas>
+        <div class="vignette"></div>
+        <div class="scene-badge">
+          <span></span><b id="mode-label">Außenübersicht</b>
+        </div>
+        <div class="compass" aria-hidden="true">
+          <span>N</span><i id="needle"></i>
+        </div>
+        <div id="hero">
+          <div class="eyebrow">
+            <i data-lucide="map-pin"></i> KRETA, GRIECHENLAND
+          </div>
+          <h1 id="place-title">Die Außenanlage</h1>
+          <button id="switch-mode" class="primary">
+            <i data-lucide="footprints"></i><span>Auf Augenhöhe erkunden</span
+            ><i data-lucide="arrow-up-right"></i>
+          </button>
+        </div>
+        <div id="camera-tools">
+          <button
+            id="plus"
+            class="glass"
+            aria-label="Heranzoomen"
+            title="Heranzoomen"
+          >
+            <i data-lucide="plus"></i></button
+          ><button
+            id="minus"
+            class="glass"
+            aria-label="Herauszoomen"
+            title="Herauszoomen"
+          >
+            <i data-lucide="minus"></i></button
+          ><button
+            id="reset"
+            class="glass"
+            aria-label="Ansicht ausrichten"
+            title="Ansicht ausrichten"
+          >
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div id="dpad" hidden aria-label="Gehen"></div>
+        <div id="demo-info" hidden>
+          <div><i data-lucide="route"></i><span id="station"></span></div>
+          <progress id="progress"></progress>
+        </div>
+        <div id="hint" hidden></div>
+        <div id="notice" role="status" hidden></div>
+        <div id="fade"></div>
+        <div id="loading" role="status">
+          <span class="spinner"></span>
+          <p>Villa wird geladen …</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Szenenauswahl">
+        <div class="gallery-head">
+          <div class="gallery-title">
+            <i data-lucide="layers-3"></i>
+            <h2>Ansichten</h2>
+          </div>
+          <div id="filters" aria-label="Ansichten filtern"></div>
+          <div class="gallery-arrows">
+            <button
+              id="prev"
+              class="icon"
+              title="Vorherige Ansichten"
+              aria-label="Vorherige Ansichten"
+            >
+              <i data-lucide="chevron-left"></i></button
+            ><button
+              id="next"
+              class="icon"
+              title="Weitere Ansichten"
+              aria-label="Weitere Ansichten"
+            >
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        <div id="view-list"></div>
+      </section>
+      <footer>
+        <span id="foot-hints"></span
+        ><button id="help-link"><i data-lucide="mouse"></i>Steuerung</button>
+      </footer>
+      <dialog id="dialog"><div id="dialog-content"></div></dialog>
+    </main>
+  </body>
+</html>
