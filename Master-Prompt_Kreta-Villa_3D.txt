@@ -1,0 +1,316 @@
+MASTER-PROMPT FÜR CODEX
+VILLA KRETA – INTERAKTIVE 3D-HAUSFÜHRUNG IM BROWSER
+
+1. AUFTRAG UND ZIEL
+
+Entwickle im aktuell verbundenen Projekt eine vollständige, ansprechend gestaltete und direkt im Browser nutzbare interaktive 3D-Hausführung durch eine moderne mediterrane Villa auf Kreta. Setze das Projekt tatsächlich um, einschließlich Modellierung, Bedienung, Interaktionen, Beleuchtung, Demo-Rundgang und überprüfbarer Auslieferung.
+
+Die zehn Referenzbilder sind bereits im verbundenen GitHub-Repository vorhanden. Sie definieren das gewünschte Haus und seine Gestaltung. Untersuche zuerst das Repository, vorhandene Projektanweisungen und sämtliche Referenzbilder. Nutze eine vorhandene sinnvolle Projektstruktur weiter.
+
+Das Ergebnis soll sich wie eine hochwertige virtuelle Immobilienbesichtigung anfühlen: Ich kann das Grundstück betrachten, auf Augenhöhe herumgehen, das Haus betreten, alle Räume besichtigen, Türen und Fenster bedienen, zwischen Erdgeschoss und Obergeschoss wechseln und die Villa bei Tag oder Nacht erleben. Zusätzlich gibt es einen automatischen Demo-Rundgang.
+
+Alle Hauptfunktionen müssen allein mit der Maus erreichbar sein. Eine Tastatur darf ergänzend unterstützt werden, ist aber keine Voraussetzung. Die gesamte Benutzeroberfläche ist auf Deutsch.
+
+Erstelle eine räumliche 3D-Szene mit tatsächlichen Wänden, Öffnungen, Böden, Decken, Möbeln und begehbaren Außenflächen. Die Bilder dienen als Architektur- und Gestaltungsreferenzen. Ein bloßer Bildbetrachter, eine Diashow oder aufgestellte Bilder von Zimmern erfüllt den Auftrag nicht.
+
+2. REFERENZBILDER UND GESTALTUNG
+
+Ermittle die tatsächlichen Bilddateien und ordne sie anhand ihres Inhalts zu. Die folgende Nummerierung beschreibt die Motive; sie setzt keine bestimmten Dateinamen voraus:
+
+01 – Gesamtanlage bei Tag: zweigeschossige Villa, Natursteinfassade, helle Putzflächen, Eingangstor, Einfahrt, links angebauter Garagenbereich, Balkon, Garten und Pool.
+
+02 – Poolgarten bei Tag: rechteckiger türkisfarbener Pool, beige Steinterrasse, vier Sonnenliegen, Holzpergola mit Esstisch und sechs Stühlen, Olivenbäume, Orangenbäume und mediterrane Beete.
+
+03 – Derselbe Poolgarten bei Nacht: identische Anlage mit warm beleuchteter Fassade, Pergola, Wegen und Bäumen, leuchtendem Pool und sichtbarer Innenbeleuchtung.
+
+04 – Eingangsbereich am Abend: dunkles Eingangstor, separates Fußgängertor, Natursteinmauer, gepflasterte Einfahrt, Garagentor und warme Beleuchtung am Hauseingang.
+
+05 – Offener Wohnbereich im Erdgeschoss: sandfarbenes Sofa mit olivgrünen Kissen, niedriger Holztisch, TV an einer Steinwand, ovaler Esstisch, Eichenküche mit heller Kücheninsel und drei Hockern, große Schiebetüren zur Poolterrasse, Treppenanschluss.
+
+06 – Schlafzimmer im Erdgeschoss: Doppelbett mit olivgrünen Textilien, helles gepolstertes Kopfteil, Eichenschrank, Nachttische, kleiner Sessel und direkter Gartenzugang mit Orangenbaum vor dem Fenster.
+
+07 – Bad im Erdgeschoss: heller Naturstein, schwebender Eichenwaschtisch, einzelnes Waschbecken, runder beleuchteter Spiegel, bodengleiche Dusche mit Glasabtrennung, WC und bronzefarbene Armaturen.
+
+08 – Hauptschlafzimmer im Obergeschoss: großes Doppelbett, sandfarbene Textilien, breites Eichenkopfteil, indirekte Beleuchtung, Lesesessel und Zugang zum Balkon mit Blick auf Garten, Pool und Meer.
+
+09 – Zweites Schlafzimmer im Obergeschoss: zwei Einzelbetten, dezente blaue Textilien, Eichenschrank, kleiner Schreibtisch und Zugang zum gemeinsamen Balkon.
+
+10 – Bad im Obergeschoss: Doppelwaschtisch mit zwei Spiegeln, freistehende ovale Badewanne, separate Dusche mit Glasabtrennung und WC in einer durch eine kurze Wand abgeschirmten Nische.
+
+Gemeinsame Gestaltung:
+- Warmweißer Putz, hellbeiger unregelmäßiger Naturstein und flache Dächer.
+- Eichenholz, bronzefarbene Fensterrahmen und Armaturen, helle Leinenstoffe.
+- Beige Steinböden innen und außen, Glasgeländer am Balkon.
+- Dezente olivgrüne und blaue Akzente, natürliches Türkis im Pool.
+- Warme, überwiegend etwa 2700 K wirkende Beleuchtung.
+- Küstenlandschaft auf Kreta mit Meer und trockenen Berghängen im Hintergrund.
+
+Leite aus den Bildern EIN konsistentes Haus mit gemeinsamem Koordinatensystem ab. Kleine geometrische Unterschiede zwischen den generierten Bildern löst du zugunsten einer plausiblen Architektur auf. Innen- und Außenseite einer Tür oder eines Fensters müssen zum selben Bauteil gehören. Vermeide zusätzliche Etagen oder ein wesentlich größeres Gebäude.
+
+Dokumentiere die Zuordnung der Referenzdateien und die wichtigsten Grundrissentscheidungen kurz im Projekt. Falls ein Bild tatsächlich fehlt, arbeite mit den übrigen Referenzen und diesen Beschreibungen weiter und benenne die Lücke.
+
+3. VOLLSTÄNDIGES GRUNDSTÜCK UND BEGEHBARE RÄUME
+
+Orientiere dich an der Hauptansicht: Garage links, Hauseingang direkt daneben, Pergola vor dem Wohnbereich, Poolgarten seitlich beziehungsweise vor der Gartenfassade. Nicht sichtbare Rückseiten und Verbindungen ergänzt du passend zu diesem Entwurf.
+
+Außenanlage:
+- Grundstückseinfahrt mit bedienbarem Fahrzeugtor und separatem Fußgängertor.
+- Natursteinmauer, Gartenwege, Olivenbäume, Orangenbäume mit erkennbaren Früchten, Lavendel und Rosmarin.
+- Rechteckiger Pool, ungefähr 8 × 4 Meter, mit Wasserwirkung und Unterwasserbeleuchtung.
+- Poolterrasse, vier Sonnenliegen, Pergola mit Essplatz und seitliche Gartenterrasse am EG-Schlafzimmer.
+- Begehbare Verbindungen zwischen Einfahrt, Eingang, Garage, Garten und Terrassen.
+- Begrenzungen an Grundstücksrand und Poolkante, damit die Kamera nicht versehentlich ins Wasser oder außerhalb der Anlage gerät.
+
+Erdgeschoss:
+- Eingangsbereich mit Flur und Treppe.
+- Zusammenhängender Wohn-, Ess- und Küchenbereich entsprechend Bild 05.
+- Ein Schlafzimmer entsprechend Bild 06.
+- Ein Bad mit Dusche und WC entsprechend Bild 07, vom Flur erreichbar.
+- Passende Türen zur Terrasse und zum Garten.
+
+Garage:
+- Eingeschossiger Anbau mit vollständig modelliertem, beleuchtetem und begehbarem Innenraum.
+- Bedienbares Garagentor und sinnvoll angeordnete Verbindungstür zum Haus.
+- Boden, Wände, etwas Stauraum und eine kleine Werkbank; ausreichend freie Fläche für den Rundgang.
+- Zugang von der Einfahrt und vom Haus aus.
+
+Obergeschoss:
+- Treppenpodest mit kurzem Flur.
+- Hauptschlafzimmer mit Doppelbett entsprechend Bild 08.
+- Zweites Schlafzimmer mit zwei Einzelbetten entsprechend Bild 09.
+- Gemeinsames Bad mit Badewanne, Dusche, Doppelwaschtisch und WC-Nische entsprechend Bild 10.
+- Gemeinsamer Balkon mit Zugang aus beiden Schlafzimmern, Glasgeländer und Blick auf die Anlage.
+
+Alle genannten Räume und Außenbereiche müssen tatsächlich erreichbar und wieder verlassbar sein. Plane ausreichend breite Türen und Laufwege. Möbel, geöffnete Türflügel und Dekoration dürfen notwendige Durchgänge nicht versperren. Balkon, Treppenauge und andere Absturzkanten erhalten wirksame Begrenzungen.
+
+4. MAUSSTEUERUNG: ÜBERSICHT UND RUNDGANG
+
+Es gibt zwei klar bezeichnete Ansichten:
+
+A) Außenübersicht
+Startansicht mit attraktivem Blick auf das gesamte Anwesen von schräg vorne.
+- Linke Maustaste halten und ziehen: um die Villa drehen.
+- Mausrad: an die Villa heranfahren oder sich von ihr entfernen.
+- Rechte Maustaste halten und ziehen: den Betrachtungsausschnitt verschieben.
+- Begrenze Entfernung, Neigung und Verschiebung sinnvoll. Die Kamera darf nicht unter den Boden oder unkontrolliert durch das Haus gelangen.
+- Ein Button „Auf Augenhöhe erkunden“ wechselt an eine sichere Position auf dem Grundstück in den Rundgang.
+- Im Außenrundgang führt „Außenübersicht“ wieder zur Übersicht. Aus dem Haus wird zuerst die Funktion „Haus verlassen“ verwendet.
+
+B) Rundgang auf Augenhöhe
+Diese Steuerung gilt im Garten, in der Garage, im Haus, auf Terrassen und auf dem Balkon.
+- Linke Maustaste halten und ziehen: umschauen, horizontal und begrenzt vertikal; die Kamera rollt nicht.
+- Rechte Maustaste gedrückt halten: auf dem Boden in Blickrichtung vorwärtsgehen. Loslassen stoppt die Bewegung sofort. Mausbewegung währenddessen erlaubt sanftes Lenken.
+- Mausrad: kleine kontrollierte Schritte vorwärts beziehungsweise rückwärts. Innen deutlich feinfühliger als draußen.
+- Kurzer Linksklick auf erreichbaren Boden: Ziel markieren und über einen begehbaren Weg dorthin gehen. Ein ungültiges oder nicht erreichbares Ziel löst keine Bewegung aus.
+- Linksklick auf ein interaktives Objekt: die dort angezeigte Aktion ausführen.
+- Ergänze kleine, zurückhaltende Bildschirmtasten für vorwärts, rückwärts, links und rechts. Gedrückthalten bewegt, Loslassen stoppt. So bleibt der Rundgang auch mit nur einer Maustaste vollständig nutzbar.
+
+Kamerahöhe ungefähr 1,65 Meter; ruhige, angenehm gedämpfte Bewegung ohne Kopfwackeln. Die Bewegungsgeschwindigkeit ist unabhängig von der Bildrate. Navigation bleibt an begehbare Flächen gebunden und berücksichtigt Wände, größere Möbel, Glas, Geländer und geschlossene Türen.
+
+Klick, Ziehen und Gedrückthalten müssen zuverlässig unterschieden werden. Ein Ziehen darf beim Loslassen keinen Objektklick auslösen. Über UI-Elementen wird nicht gleichzeitig die Kamera bewegt. Deaktiviere das Kontextmenü nur über der 3D-Fläche, soweit die rechte Maustaste dort für Bewegung gebraucht wird.
+
+Stoppe gehaltene Bewegung bei Loslassen, Abbruch des Zeigerkontakts, Fokusverlust und geöffnetem Bestätigungsdialog. Eine erzwungene Mauszeigersperre ist nicht vorgesehen; der Zeiger bleibt für Hoveraktionen und Buttons verfügbar.
+
+5. HAUS BETRETEN, ETAGENWECHSEL UND HAUS VERLASSEN
+
+Haus betreten:
+Wenn sich der Mauszeiger draußen kurz ruhig über dem Haus beziehungsweise seinem Eingang befindet, erscheint eine gut lesbare Auswahl:
+„Haus betreten?“ mit „Ja“ und „Nein“.
+
+Bei „Ja“ öffnet sich die Haustür bei Bedarf, und ich gelange mit einer kurzen sauberen Überblendung oder einer kollisionsfreien Kamerafahrt an eine freie Position im Eingangsbereich. Die Steuerung wechselt auf Rundgang. Bei „Nein“ bleibe ich draußen.
+
+Die Auswahl soll nach kurzem stabilem Hover erscheinen, beispielsweise nach 400 ms. Während aktivem Drehen, Zoomen oder Gehen öffnet sie sich nicht. Bereits erreichbare Türen und Fenster haben bei der Auswahl Vorrang vor dem allgemeinen Haus-Hotspot.
+
+Etagenwechsel:
+- Hover über die Treppe im EG: „Ins Obergeschoss wechseln?“ – „Ja“ / „Nein“.
+- Hover am oberen Treppenabsatz: „Ins Erdgeschoss wechseln?“ – „Ja“ / „Nein“.
+- „Ja“ führt über einen sicheren Übergang an die passende freie Position der anderen Etage.
+- Zeige die Treppe als tatsächlich zusammenhängendes Bauteil. Eine geführte Bewegung folgt dem Treppenlauf; alternativ verwende eine kurze Überblendung. Die Kamera fährt nicht durch Decken.
+
+Haus verlassen:
+Solange ich im Haus bin, bleibt oben der Button „Haus verlassen“ sichtbar. Das gilt auch im Obergeschoss, in der angeschlossenen Garage und auf dem Balkon.
+- Klick: „Haus wirklich verlassen?“ – „Ja“ / „Nein“.
+- „Ja“ bringt mich an eine sichere Position vor den Hauseingang. Danach kann ich draußen sofort weitergehen oder zur Außenübersicht wechseln.
+- „Nein“ lässt Position und Blickrichtung unverändert.
+- Eine laufende Demo wird bei bestätigtem Verlassen sauber beendet.
+
+Dialogregeln:
+- Nur eine Bestätigung gleichzeitig.
+- Die Karte bleibt bedienbar, wenn der Zeiger vom 3D-Objekt auf „Ja“ oder „Nein“ wechselt.
+- Nach „Nein“ wird dieselbe Karte erst nach Verlassen und erneutem Berühren des Hotspots wieder ausgelöst.
+- Während einer Bestätigung ruht die Bewegung; beim Schließen entsteht kein nachträglicher Klick auf die Szene.
+- Verwende gestaltete Dialoge innerhalb der Anwendung.
+
+Offene Garten-, Terrassen- und Verbindungstüren erlauben zusätzlich den natürlichen Übergang zwischen angrenzenden Bereichen. Aktualisiere dabei die Ortsanzeige und den Button „Haus verlassen“ anhand der tatsächlichen Kameraposition. Eine offene Terrassentür darf kein unsichtbares Hindernis bleiben.
+
+6. TÜREN, FENSTER UND TORE BEDIENEN
+
+Alle als Türen, Fenster und Tore vorgesehenen Elemente erhalten funktionierende Öffnungs- und Schließaktionen von beiden zugänglichen Seiten.
+
+Bei Hover: dezente Hervorhebung und zutreffender Text, zum Beispiel „Tür öffnen“, „Tür schließen“, „Fenster öffnen“, „Fenster schließen“, „Garagentor öffnen“ oder „Tor schließen“. Ein Linksklick führt die Aktion aus.
+
+- Drehtüren öffnen am richtigen Scharnierpunkt.
+- Schiebetüren verschieben ihren beweglichen Flügel.
+- Fenster besitzen passend zum Entwurf bewegliche Dreh-, Kipp- oder Schiebeflügel.
+- Das Garagentor öffnet mit einer glaubwürdigen Torbewegung.
+- Feststehende Rahmenteile und Balkongeländer bleiben konstruktive Bauteile.
+- Alle vorgesehenen Raumfenster sind bedienbar; plane entsprechende bewegliche Flügel von Beginn an ein.
+
+Die Animationen laufen weich. Der angezeigte Zustand und die Kollisionen entsprechen der sichtbaren Stellung. Geschlossene Türen blockieren, ausreichend geöffnete Türen geben den Durchgang frei. Verhindere, dass eine schließende Tür die Kamera einschließt oder durch sie hindurchschlägt; unterbreche dann die Schließbewegung oder öffne wieder.
+
+Objekte lassen sich nur bei freier Sicht und sinnvoller Nähe bedienen, im Rundgang etwa innerhalb von 2,5 Metern. Interaktionen durch Wände sind ausgeschlossen. Wiederholte Klicks während einer Animation erzeugen einen eindeutigen Endzustand.
+
+Tür-, Fenster- und Torzustände bleiben bei Etagenwechsel, Tag-/Nachtwechsel und Vollbildwechsel erhalten. Verwende dafür dauerhaft identifizierbare Objekte und einen gemeinsamen Zustandsbestand.
+
+7. TAGES- UND NACHTANSICHT
+
+Oben befindet sich eine jederzeit erreichbare Umschaltung „Tag“ / „Nacht“. Sie funktioniert draußen, in jedem Innenraum und während des Demo-Rundgangs.
+
+Tag:
+- Heller mediterraner Himmel, natürliche Sonne und plausible Schatten.
+- Warmes Licht auf Stein und Holz, gut erkennbare Innenräume.
+- Türkisfarbenes Wasser mit dezenten Wellen und glaubwürdigen Reflexionen.
+
+Nacht:
+- Dunkelblauer Nachthimmel mit zurückhaltenden Sternen und leichter Umgebungsaufhellung.
+- Warm beleuchtete Fassade, Haustür, Tore, Garage, Gartenwege, Oliven- und Orangenbäume.
+- Dezente Beleuchtung unter der Pergola und im Balkonbereich.
+- Unterwasserbeleuchtung im Pool mit angenehmen Reflexionen.
+- Sichtbare Leuchten und gut besichtigbare Räume im gesamten Haus.
+- Leuchtende Fenster ergeben sich aus den passenden Innenräumen.
+
+Nutze dieselbe Geometrie in beiden Zuständen und blende die Beleuchtung angenehm über, beispielsweise innerhalb von zwei Sekunden. Erhalte dabei Kameraposition, Etage, offene Türen und Fenster sowie den Fortschritt einer laufenden Demo. Schnelles mehrfaches Umschalten muss stabil bleiben.
+
+Die Nachtgestaltung orientiert sich ausdrücklich an Referenzbild 03. Passe Helligkeit und Kontrast so an, dass der Rundgang atmosphärisch wirkt und Details weiterhin gut sichtbar bleiben.
+
+8. AUTOMATISCHER DEMO-RUNDGANG
+
+Oben gibt es den Button „Demo-Rundgang starten“. Nach dem Start steht an derselben gut erreichbaren Stelle „Demo-Rundgang beenden“. Der Abbruch ist jederzeit möglich, auch während eines Raum- oder Etagenwechsels.
+
+Die Demo führt mit ruhigen Bewegungen und kurzen Betrachtungspausen durch das gesamte Anwesen. Richte eine vollständige Route von ungefähr drei bis fünf Minuten ein:
+
+1) Übersicht vor dem Grundstück mit Tor, Einfahrt und Haus.
+2) Garten mit Oliven- und Orangenbäumen.
+3) Pool, Sonnenliegen, Poolterrasse und Pergola.
+4) Garage einschließlich Innenraum.
+5) Hauseingang und Eingangsbereich.
+6) Wohnzimmer, Essbereich und Küche mit Blick zur Terrasse.
+7) Schlafzimmer im Erdgeschoss.
+8) Badezimmer im Erdgeschoss.
+9) Treppe und Wechsel ins Obergeschoss.
+10) Hauptschlafzimmer.
+11) Zweites Schlafzimmer mit Einzelbetten.
+12) Oberes Badezimmer mit Dusche, Badewanne und WC.
+13) Balkon mit Blick über Garten, Pool und Küste.
+14) Rückkehr über einen plausiblen Weg und Abschluss mit einer schönen Außenansicht.
+
+Zeige unaufdringlich die aktuelle Station und den Fortschritt. Die Kamera soll wichtige Raummerkmale tatsächlich betrachten und nicht lediglich an ihnen vorbeifahren. Bewegungen und Blickrichtungswechsel erfolgen weich; Durchgänge werden langsamer durchquert.
+
+Verwende dasselbe Haus und dieselben Objektzustände wie im manuellen Modus. Öffne benötigte Türen rechtzeitig über das normale Interaktionssystem. Unterdrücke während der Demo die manuellen Hoverbestätigungen, damit der Rundgang selbstständig ablaufen kann. Fahrten durch geschlossene Türen, Möbel oder massive Bauteile sind ausgeschlossen.
+
+Beim Start aus einem beliebigen Raum wird zunächst geordnet zum definierten Demo-Anfang übergeleitet. Ein zweiter Start darf keine zusätzliche parallele Tour erzeugen.
+
+Beim Beenden:
+- Stoppe alle noch laufenden und geplanten Kamerabewegungen des Rundgangs.
+- Gib die manuelle Kontrolle unmittelbar zurück.
+- Bleibe möglichst an der aktuellen Position. Falls gerade ein Übergang läuft, verwende den nächstliegenden sicheren Standpunkt.
+- Wird die Demo in der erhöhten Außenübersicht beendet, aktiviere deren Steuerung; auf Augenhöhe aktiviere die Rundgangsteuerung.
+- Behalte die sichtbaren Tür- und Fensterzustände bei.
+- Nach natürlichem Demo-Ende ist die Anwendung ebenfalls sofort manuell bedienbar.
+
+Tag/Nacht, Vollbild und „Demo-Rundgang beenden“ bleiben während der Tour erreichbar. Die manuelle Navigation und die Demo dürfen niemals gleichzeitig die Kamera steuern. Auch mehrfaches Starten, Beenden und erneutes Starten muss zuverlässig funktionieren.
+
+9. BENUTZEROBERFLÄCHE UND VOLLBILD
+
+Gestalte eine zurückhaltende, hochwertige Oberfläche mit gut lesbarer Schrift, dezenten dunklen transparenten Flächen und einem zum Pool passenden Akzent. Die Villa nimmt den größten Teil des Bildschirms ein.
+
+Obere Bedienleiste:
+- Titel „Villa Kreta“.
+- Tag / Nacht.
+- Demo-Rundgang starten / Demo-Rundgang beenden.
+- Vollbild einschalten / Vollbild beenden.
+- Steuerung / Hilfe.
+- Kontextabhängig „Haus verlassen“ sowie außen der Wechsel zwischen Übersicht und Rundgang.
+
+Zusätzlich: dezente Ortsanzeige, verständliche Hovertexte und kurze Hinweise zur jeweils aktiven Maussteuerung. Hilfe kann jederzeit wieder geöffnet werden. Buttons haben verständliche Beschriftungen, sichtbare Zustände und ausreichend große Klickflächen.
+
+Vollbild umfasst die gesamte Anwendung einschließlich aller Buttons, Dialoge und Hinweise. Nutze die Fullscreen API über einen bewussten Buttonklick, behandle abgelehnte Anfragen und leite den Buttonzustand vom tatsächlichen Vollbildstatus ab. Reagiere auf fullscreenchange, auch beim Beenden mit Escape.
+
+Passe bei Größenänderungen Renderer, Kamera und Oberfläche an. Ein Vollbildwechsel erhält Position, Tageszeit, Objektzustände und Demo-Fortschritt. Ist Vollbild im jeweiligen Browserkontext nicht verfügbar, bleibt die normale Ansicht vollständig nutzbar und zeigt einen verständlichen Hinweis.
+
+10. TECHNISCHE UMSETZUNG UND LEISTUNG
+
+Wähle einen geeigneten aktuellen Web-3D-Stack. Für ein neues Projekt sind Three.js, JavaScript oder TypeScript und ein schlankes Buildwerkzeug eine passende Grundlage. Wenn das Repository bereits sinnvoll aufgebaut ist, integriere dich in diese Struktur.
+
+Trenne mindestens Szene/Architektur, Navigation/Kollisionen, Interaktionen, Beleuchtung, Demo-Steuerung und Benutzeroberfläche nachvollziehbar. Nutze datenbasierte Definitionen für Räume, Übergänge, bedienbare Bauteile und Demostationen.
+
+Verwalte zentral:
+- Aufenthaltsbereich und Etage.
+- Außenübersicht oder Rundgang.
+- Tageszeit und Beleuchtungsübergang.
+- Tür-, Fenster- und Torzustände.
+- Aktive Bestätigung.
+- Demo-Status und den jeweils zuständigen Kameracontroller.
+
+Verwende für Hausmodell, Kollisionen und Navigation dieselben Maße und Öffnungen. Ein reines Verschieben der Kamera in Richtung eines angeklickten Bodenziels reicht bei Hindernissen nicht: Nutze eine geeignete begehbare Flächenstruktur oder Wegfindung, die geschlossene Durchgänge und Etagen berücksichtigt.
+
+Räume müssen von innen und außen korrekt aussehen. Prüfe Wandstärken, Decken, Rückseiten, Glasdarstellung und Türrahmen. Vermeide Lichtlecks, flimmernde überlagerte Flächen und Fenster, hinter denen der falsche Raum liegt.
+
+Optimiere für normale Desktop- und Laptop-Hardware. Ziel sind flüssige Bewegungen, möglichst etwa 60 FPS bei 1080p auf angemessener Hardware; benenne die tatsächlichen Testbedingungen statt pauschal Leistung zu versprechen.
+
+- Begrenze Pixeldichte, Schattenauflösung und Zahl dynamisch schattenwerfender Leuchten.
+- Nutze wiederverwendete Geometrien und Instancing für geeignete Pflanzen und wiederholte Objekte.
+- Kombiniere Nachtbeleuchtung sinnvoll aus emissiven Leuchten, Lichtquellen und gezielt eingesetzten Schatten.
+- Setze Wasser, Spiegelungen und Nachbearbeitung sparsam ein.
+- Biete bei Bedarf einfache Qualitätsstufen, ohne Räume oder Pflichtfunktionen zu entfernen.
+- Verhindere große Bewegungssprünge nach Tabwechsel oder längerer Unterbrechung.
+
+Lade notwendige Ressourcen zuverlässig. Zeige einen verständlichen Ladezustand und erkennbare Fehlermeldungen bei fehlenden Assets oder nicht verfügbarer 3D-Unterstützung. Die Anwendung benötigt für die Besichtigung weder Benutzerkonto noch Backend.
+
+11. ARBEITSWEISE UND AUSLIEFERUNG
+
+Arbeite in nachvollziehbaren Schritten, aber liefere am Ende den vollständigen beschriebenen Funktionsumfang:
+1) Referenzbilder untersuchen, Grundriss und gemeinsame Maße festlegen.
+2) Zusammenhängendes Haus und sämtliche begehbaren Bereiche aufbauen.
+3) Maussteuerung, Kollisionen, Interaktionen und sichere Übergänge umsetzen.
+4) Tages-/Nachtbeleuchtung und Demo-Rundgang integrieren.
+5) Materialien, Einrichtung, Landschaft und Oberfläche ausarbeiten.
+6) Reale Nutzerwege prüfen, Fehler beheben und Leistung optimieren.
+
+Triff gewöhnliche Gestaltungs- und Implementierungsentscheidungen selbstständig. Bewahre vorhandene relevante Dateien und dokumentiere die Entscheidungen, die für spätere Änderungen wichtig sind. Bleibe nicht bei einem Konzept, Rohbau oder einer Liste noch zu erledigender Funktionen stehen.
+
+Liefere:
+- Vollständigen, verständlich strukturierten Quellcode im Projekt.
+- Alle benötigten lokal verfügbaren Assets und reproduzierbare Abhängigkeiten.
+- Funktionierende Start- und Produktionsbuild-Befehle.
+- Einen statisch bereitstellbaren Produktionsbuild und eine kurze Anleitung zum Starten und Hochladen auf Webspace.
+- Korrekte Assetpfade auch bei Bereitstellung in einem Unterordner.
+- Eine kurze README mit Steuerung, Projektstruktur, Start, Build und tatsächlich geprüften Funktionen.
+
+Die fertige Anwendung wird über eine normale Browseradresse aufgerufen. Falls die lokale Entwicklung einen kleinen Webserver benötigt, richte einen einfachen Startbefehl ein und erkläre ihn. Behaupte keine Unterstützung für den direkten Doppelklick auf eine lokale HTML-Datei, wenn die gewählte Umsetzung das nicht tatsächlich unterstützt.
+
+12. VERBINDLICHE FUNKTIONSPRÜFUNG
+
+Prüfe die tatsächliche Anwendung im Browser, nicht nur den erfolgreichen Build. Desktop ist der Schwerpunkt; prüfe insbesondere Firefox und einen Chromium-Browser, soweit in der Umgebung verfügbar. Kennzeichne nicht durchführbare Prüfungen ehrlich.
+
+Die Anwendung ist erst vollständig, wenn diese Nutzerwege funktionieren:
+
+01) Start zeigt eine vollständig geladene Villa mit verständlicher Bedienung.
+02) Außen kann ich drehen, verschieben, heranzoomen, herauszoomen und auf Augenhöhe erkunden.
+03) Alle Hauptfunktionen lassen sich ohne Tastatur bedienen.
+04) „Haus betreten?“ funktioniert mit Ja und Nein, ohne störende Wiederholung.
+05) Wohn-/Ess-/Küche, EG-Schlafzimmer, EG-Bad, Garage, beide OG-Schlafzimmer und OG-Bad sind erreichbar und wieder verlassbar.
+06) Poolterrasse, Pergola, seitliche Terrasse und Balkon sind tatsächlich begehbar.
+07) Beide Etagenwechsel funktionieren in beide Richtungen mit sicheren Zielpositionen.
+08) Alle vorgesehenen Türen, Fenster und Tore lassen sich wiederholt öffnen und schließen.
+09) Kollisionen passen zu den sichtbaren Objektstellungen; die Kamera durchdringt keine geschlossenen Wände, Türen oder Geländer.
+10) „Haus verlassen“ funktioniert aus allen genannten Innenbereichen und vom Balkon mit Ja/Nein.
+11) Tag/Nacht funktioniert außen, innen und während der Demo und bewahrt alle übrigen Zustände.
+12) Die vollständige Demo zeigt Außenanlage, Garage, sämtliche Wohnräume, beide Bäder und Balkon.
+13) Demo-Abbruch funktioniert am Anfang, unterwegs, beim Etagenwechsel und kurz vor dem Ende. Danach ist die Maussteuerung sofort nutzbar.
+14) Mehrere Start-/Stopp-Zyklen hinterlassen keine weiterlaufende Kamerasteuerung.
+15) Vollbild, Rückkehr zur normalen Ansicht, Escape und Fenstergrößenänderungen halten Darstellung und Buttons konsistent.
+16) UI-Klicks bewegen die Kamera nicht, Ziehen löst keine versehentliche Interaktion aus, „Nein“ verursacht keine Dialogschleife.
+17) Der Produktionsbuild lädt alle erforderlichen Assets und besitzt keine unbehandelten Laufzeitfehler in den geprüften Abläufen.
+
+Priorisiere eine vollständig begehbare Architektur, zuverlässige Mausbedienung und alle verlangten Interaktionen. Verbinde das anschließend mit einer möglichst überzeugenden Umsetzung des Referenzstils. Setze das Projekt jetzt vollständig um und berichte abschließend knapp, wie ich es starte, was fertiggestellt ist, was tatsächlich getestet wurde und welche konkreten Einschränkungen gegebenenfalls noch bestehen.
