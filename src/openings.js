@@ -57,6 +57,23 @@ export function opening(w, spec) {
     add(width, height / 2, 0, f, height, 0.16, "bronze", root);
     add(width / 2, height, 0, width + 0.05, 0.08, 0.16, "bronze", root);
   }
+  if (glazed) {
+    add(
+      width / 2,
+      -0.026,
+      0,
+      width + 0.085,
+      0.054,
+      type === "window" ? 0.27 : 0.22,
+      "slab",
+      root,
+    );
+    if (type === "slider")
+      for (const rail of [-0.088, 0.001])
+        add(width / 2, 0.016, rail, width, 0.028, 0.021, "rail", root);
+  } else if (type === "door")
+    for (const y of [0.23, height * 0.53, height - 0.24])
+      add(0.016, y, 0.045, 0.038, 0.113, 0.038, "brass");
   function sash(start, span, parent) {
     add(
       start + span / 2,
@@ -83,19 +100,33 @@ export function opening(w, spec) {
     }
     add(leafW - 0.12, height * 0.48, 0.065, 0.035, 0.23, 0.055, "brass");
   } else {
-    add(leafW / 2, height / 2, 0, leafW - 0.04, height - 0.04, 0.095, material);
-    if (garage || type === "gate" || type === "wicket") {
-      const count = garage ? 7 : 9;
-      for (let i = 1; i < count; i++)
+    if (type === "gate" || type === "wicket" || garage) {
+      const n = garage ? 10 : 13,
+        step = height / n;
+      for (let i = 0; i < n; i++)
         add(
           leafW / 2,
-          (height * i) / count,
-          0.052,
-          leafW - 0.055,
-          0.012,
-          0.012,
-          "bronze",
+          (i + 0.5) * step,
+          0,
+          leafW - 0.025,
+          step - (garage ? 0.009 : 0.019),
+          0.085,
+          material,
         );
+      for (const x of [0.038, leafW - 0.038])
+        add(x, height / 2, -0.026, 0.061, height, 0.095, "gate");
+    } else
+      add(
+        leafW / 2,
+        height / 2,
+        0,
+        leafW - 0.04,
+        height - 0.04,
+        0.095,
+        material,
+      );
+    if (garage || type === "gate" || type === "wicket") {
+      if (garage) add(leafW * 0.77, 0.92, 0.063, 0.2, 0.044, 0.035, "rail");
     } else {
       for (let i = 1; i < 6; i++)
         add(

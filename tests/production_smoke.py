@@ -42,7 +42,9 @@ with sync_playwright() as pw:
     print(
         "Chromium",
         b.version,
-        "1280x720, Median Frame ms",
+        "Fenster 1280x720, Zeichenfläche",
+        page.locator("#canvas").evaluate("(canvas)=>[canvas.width,canvas.height]"),
+        "Median Frame ms",
         round(median(times), 1),
         flush=True,
     )

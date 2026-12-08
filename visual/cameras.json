@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Gesamtanlage",
+    "ref": 1,
+    "eye": [-11.9, 10.3, 31.7],
+    "target": [0, 1.9, 3.8],
+    "fov": 36,
+    "night": false
+  },
+  {
+    "name": "Poolgarten bei Tag",
+    "ref": 3,
+    "eye": [13.33, 1.64, 12.76],
+    "target": [2.0, 2.1, 5.9],
+    "fov": 59,
+    "night": false
+  },
+  {
+    "name": "Poolgarten bei Nacht",
+    "ref": 4,
+    "eye": [13.33, 1.64, 12.76],
+    "target": [2.0, 2.1, 5.9],
+    "fov": 59,
+    "night": true
+  },
+  {
+    "name": "Einfahrt am Abend",
+    "ref": 2,
+    "eye": [-10.95, 1.76, 16.9],
+    "target": [-5, 2.55, 5.1],
+    "fov": 55,
+    "night": true
+  },
+  {
+    "name": "Wohnraum und Küche",
+    "ref": 5,
+    "eye": [-2.6, 1.56, -0.79],
+    "target": [1.52, 1.3, 3.19],
+    "fov": 70,
+    "night": false
+  },
+  {
+    "name": "Gästezimmer",
+    "ref": 7,
+    "eye": [-0.44, 1.47, -1.34],
+    "target": [-3.59, 0.98, -3.33],
+    "fov": 65,
+    "night": false
+  },
+  {
+    "name": "Duschbad",
+    "ref": 6,
+    "eye": [1.08, 1.49, -1.36],
+    "target": [3.03, 1.26, -4.18],
+    "fov": 68,
+    "night": false
+  },
+  {
+    "name": "Hauptschlafzimmer",
+    "ref": 8,
+    "eye": [-0.34, 4.76, 0.22],
+    "target": [-2.44, 4.35, 3.1],
+    "fov": 67,
+    "night": false
+  },
+  {
+    "name": "Zweibettzimmer",
+    "ref": 9,
+    "eye": [0.29, 4.82, 0.19],
+    "target": [3.48, 4.3, 2.61],
+    "fov": 67,
+    "night": false
+  },
+  {
+    "name": "Familienbad",
+    "ref": 10,
+    "eye": [-0.32, 4.76, -2.3],
+    "target": [2.6, 4.29, -4.08],
+    "fov": 68,
+    "night": false
+  }
+]

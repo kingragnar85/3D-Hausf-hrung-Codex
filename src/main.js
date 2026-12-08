@@ -1,4 +1,6 @@
 import "./style.css";
+import { preloadOverview } from "./asset-url.js";
+import comparisonViews from "../visual/cameras.json";
 import * as T from "three";
 import { createWorld, FLOOR } from "./world.js";
 import { architecture } from "./architecture.js";
@@ -18,6 +20,12 @@ import {
   outsideEntry,
 } from "./stations.js";
 
+const qualityLevels = {
+  eco: { scale: 0.52, shadow: 1024, reflection: 192, interval: 260 },
+  standard: { scale: 0.85, shadow: 1024, reflection: 320, interval: 160 },
+  high: { scale: 1.6, shadow: 2048, reflection: 512, interval: 80 },
+  ultra: { scale: 2, shadow: 4096, reflection: 1024, interval: 40 },
+};
 function boot() {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(43, 1, 0.055, 550);
@@ -31,7 +39,9 @@ function boot() {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMappingExposure = 1.05;
+  preloadOverview();
   const manager = new T.LoadingManager(),
     world = createWorld(scene, manager);
   architecture(world);
@@ -42,8 +52,8 @@ function boot() {
   const nav = createNavigation(world),
     defaults = {
       theta: -0.3,
-      elev: 0.3,
-      radius: 31.2,
+      elev: 0.265,
+      radius: 30.6,
       x: -0.3,
       y: 1.55,
       z: 3.6,
@@ -53,7 +63,7 @@ function boot() {
     orbit: { ...defaults },
     player: { x: 0, z: 0, level: 0, yaw: 0, pitch: 0 },
     night: false,
-    quality: "auto",
+    quality: "high",
     demo: false,
     dialog: null,
   };
@@ -226,6 +236,17 @@ function boot() {
     }
     fade(jump);
   }
+  function applyQuality(value) {
+    const q = qualityLevels[value] ?? qualityLevels.high;
+    state.quality = value;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.scale));
+    lights.shadows(q.shadow, renderer);
+    world.reflectionInterval = q.interval;
+    world.reflectionRevision = (world.reflectionRevision ?? 0) + 1;
+    for (const mirror of world.reflections)
+      mirror.getRenderTarget().setSize(q.reflection, q.reflection);
+    resize();
+  }
   ui = createUI({
     select,
     answer,
@@ -237,11 +258,7 @@ function boot() {
     help: () => ask("Steuerung", null, true),
     quality: (value) => {
       if (!value) return state.quality;
-      state.quality = value;
-      renderer.setPixelRatio(
-        value === "eco" ? 0.52 : Math.min(devicePixelRatio || 1, 1.55),
-      );
-      resize();
+      applyQuality(value);
       return value;
     },
     demo: () => {
@@ -302,7 +319,29 @@ function boot() {
   };
   input = controls(api);
   demo = createDemo(api);
+  let photograph = null;
+  function applyPhotograph() {
+    const match = /^#motiv=(0[1-9]|10)$/.exec(window.location.hash);
+    photograph = match ? comparisonViews[Number(match[1]) - 1] : null;
+    document.body.classList.toggle("photograph", !!photograph);
+    document.body.dataset.motiv = match?.[1] ?? "";
+    if (photograph) {
+      state.night = photograph.night;
+      applyQuality("high");
+      setCamera();
+      lights.tick(2, state.night ? 1 : 0, camera);
+    }
+    resize();
+    setCamera();
+  }
+  window.addEventListener("hashchange", applyPhotograph);
   function setCamera() {
+    if (photograph) {
+      camera.position.set(...photograph.eye);
+      camera.lookAt(...photograph.target);
+      camera.updateMatrixWorld();
+      return;
+    }
     if (state.mode === "overview") {
       const o = state.orbit,
         dist =
@@ -329,12 +368,15 @@ function boot() {
     const stage = el("stage");
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
-    camera.fov =
-      state.mode === "walk"
+    camera.fov = photograph
+      ? photograph.fov
+      : state.mode === "walk"
         ? 62
         : Math.max(33, Math.min(48, 72 / camera.aspect));
     camera.updateProjectionMatrix();
   }
+  applyQuality("high");
+  applyPhotograph();
   new ResizeObserver(resize).observe(el("stage"));
   resize();
   refresh();
@@ -344,6 +386,12 @@ function boot() {
     el("loading").innerHTML =
       "<p>Ein Material konnte nicht geladen werden. Bitte lade die Seite erneut.</p>";
     console.error("Material fehlt", url);
+  };
+  manager.onProgress = (_, loaded, total) => {
+    const label = el("loading").querySelector("p");
+    if (label && !failed)
+      label.textContent =
+        "Villa wird geladen · " + Math.round((loaded / total) * 100) + " %";
   };
   manager.onLoad = () => {
     if (!failed) {
@@ -379,10 +427,12 @@ function boot() {
       previousMode = state.mode;
     }
     setCamera();
+    world.updateDetail(camera);
     lights.tick(dt, state.night ? 1 : 0, camera);
     const doors = world.parts.map((o) => o.progress.toFixed(2)).join("/");
     if (lastDoors !== doors) {
       renderer.shadowMap.needsUpdate = true;
+      world.reflectionRevision++;
       lastDoors = doors;
     }
     lastUI += dt;
@@ -416,7 +466,7 @@ function boot() {
     const dt = Math.min(0.5, elapsed);
     const count = Math.max(1, Math.ceil(dt / 0.05));
     for (let i = 0; i < count; i++) step(dt / count);
-    renderer.render(scene, camera);
+    if (ready) renderer.render(scene, camera);
   });
   return {
     state,

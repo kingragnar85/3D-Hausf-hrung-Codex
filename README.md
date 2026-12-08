@@ -6,6 +6,10 @@ Eine begehbare mediterrane Villa mit zwei Geschossen, Garage, Poolgarten und gem
 
 [Hausführung auf GitHub Pages öffnen](https://kingragnar85.github.io/3D-Hausf-hrung-Codex/)
 
+[Zehn Browseransichten mit Vorher-Aufnahmen und Referenzbildern vergleichen](https://kingragnar85.github.io/3D-Hausf-hrung-Codex/visual/)
+
+[Grafik, Assetquellen, Qualitätsstufen und Messbedingungen](visual/README.md)
+
 GitHub Pages veröffentlicht den Stammordner von `main`. Seine `index.html` führt zum eingecheckten Produktionsbuild in `dist/`. Der Einstieg für Vite liegt in `src/index.html`. Nach Änderungen an der Anwendung `npm run build` ausführen und den aktualisierten Ordner `dist/` mit einchecken.
 
 ## Per Doppelklick starten
@@ -23,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Vite gibt die verwendete Adresse im Terminal aus. Die Standardadresse ist [http://localhost:3000](http://localhost:3000). Die Anwendung startet in der Außenübersicht. **Auf Augenhöhe erkunden** führt vor die Haustür. Über **Ansichten** lassen sich einzelne Standorte direkt ansteuern.
+Vite gibt die verwendete Adresse im Terminal aus. Die Standardadresse ist [http://localhost:3000](http://localhost:3000). Die Anwendung startet in der Außenübersicht. Die Vorschaubilder der zehn Vergleichsmotive zeigen die laufende 3D-Szene. **Auf Augenhöhe erkunden** führt vor die Haustür. Über **Ansichten** lassen sich einzelne Standorte direkt ansteuern.
 
 ## Bedienung
 
@@ -35,7 +39,7 @@ Vite gibt die verwendete Adresse im Terminal aus. Die Standardadresse ist [http:
 | Tür, Tor oder Fenster | Aus der Nähe auf das Bauteil zeigen und die angezeigte Aktion anklicken. |
 | Haus und Treppe | Kurz auf das Haus bzw. den Treppenlauf oder oberen Absatz zeigen und den Übergang bestätigen. Offene Durchgänge lassen sich direkt durchqueren. |
 | Demo | Oben starten oder jederzeit beenden. Der Rundgang dauert ungefähr vier Minuten. Tag, Nacht und Vollbild bleiben bedienbar. |
-| Darstellung | **Steuerung** öffnet die Hilfe und die Grafikqualität. **Automatisch** passt die Renderauflösung der Bildrate an. **Sparsam** verwendet eine reduzierte Auflösung. |
+| Darstellung | **Steuerung** öffnet die Hilfe und die Grafikqualität. **Hoch** ist voreingestellt. **Standard**, **Hoch** und **Ultra** ändern Renderauflösung, Sonnenschatten und Spiegelungen. Zusätzlich stehen **Automatisch** und **Sparsam** zur Verfügung. |
 
 ## Statisch veröffentlichen
 
@@ -92,4 +96,4 @@ python3 tests/browser_smoke.py
 VILLA_URL=http://localhost:3000/ python3 tests/production_smoke.py
 ```
 
-Der Cloud-Test verwendete Software-Rendering. Bei 1280 × 720 Pixeln betrug der Median einer Stichprobe von 15 Bildintervallen in der Außenübersicht rund 450 ms. Eine Messung auf einer Desktop-GPU und ein Firefox-Test stehen aus. Firefox war in der Testumgebung nicht installiert.
+Die aktuelle Leistungsmessung verwendet fünf Kamerabewegungen in Außenanlage, Wohnraum und Obergeschoss. Auflösung, Renderer und Einzelwerte stehen im [Messprotokoll](visual/messung.json).

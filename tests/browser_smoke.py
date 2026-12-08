@@ -240,6 +240,16 @@ with sync_playwright() as pw:
     click("#day")
     click("#help")
     assert page.locator("dialog").is_visible()
+    for quality, shadow, side in [
+        ("standard", 1024, 320),
+        ("ultra", 4096, 1024),
+        ("high", 2048, 512),
+    ]:
+        page.select_option("#quality", quality)
+        result = js("""()=>[a.state.quality,
+            a.world.scene.children.find(x=>x.isDirectionalLight).shadow.mapSize.x,
+            ...a.world.reflections.map(x=>x.getRenderTarget().width)]""")
+        assert result == [quality, shadow, side, side, side], result
     click("#yes")
     page.set_viewport_size({"width": 750, "height": 600})
     js("draw()")

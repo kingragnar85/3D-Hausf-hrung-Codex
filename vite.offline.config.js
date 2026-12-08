@@ -10,6 +10,7 @@ const mime = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".hdr": "application/octet-stream",
 };
 
 function dataUrl(path) {

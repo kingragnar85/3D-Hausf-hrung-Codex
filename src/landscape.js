@@ -1,16 +1,56 @@
 import * as T from "three";
+import { poolSurface } from "./reflections.js";
+import { cushion } from "./upholstery.js";
 import { randomSeed } from "./world.js";
-const rand = randomSeed(1938);
-const range = (a, b) => a + (b - a) * rand();
+
 const leafGeo = new T.IcosahedronGeometry(0.5, 0);
 const spray = new T.PlaneGeometry(1, 1);
-const tuft = new T.ConeGeometry(0.5, 1, 5);
+// Tapered, spiral-fluted olive wood, shared by every woody branch.
+function trunkShape() {
+  const geo = new T.CylinderGeometry(0.28, 0.5, 1, 16, 8);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i) + 0.5,
+      x = pos.getX(i),
+      z = pos.getZ(i);
+    const a = Math.atan2(z, x);
+    const groove =
+      1 + 0.135 * Math.sin(5 * a + 2.6 * y) + 0.085 * Math.cos(3 * a - 4 * y);
+    pos.setXYZ(
+      i,
+      x * groove + 0.115 * Math.sin(y * 4.3),
+      y - 0.5,
+      z * groove + 0.074 * Math.sin(y * 5.2),
+    );
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+const trunkGeo = trunkShape();
 const branchGeo = new T.CylinderGeometry(0.34, 0.5, 1, 7);
 export function landscape(w) {
+  const rand = randomSeed(1938),
+    range = (a, b) => a + (b - a) * rand();
   const { box, add, block } = w,
     outside = { tag: "scenery" },
     ground = { tag: "floor" };
-  box(-0.5, -0.36, 3.5, 29.3, 0.52, 27, "grass", ground);
+  // Split the ground slab around the 8 x 4 m excavated basin.
+  function groundRect(x1, z1, x2, z2) {
+    box(
+      (x1 + x2) / 2,
+      -0.84,
+      (z1 + z2) / 2,
+      x2 - x1,
+      1.48,
+      z2 - z1,
+      "grass",
+      ground,
+    );
+  }
+  groundRect(-15.15, -10, 14.15, 7.18);
+  groundRect(-15.15, 11.18, 14.15, 17);
+  groundRect(-15.15, 7.18, 4.14, 11.18);
+  groundRect(12.14, 7.18, 14.15, 11.18);
   box(-8.57, -0.054, 9.54, 5.25, 0.1, 9.68, "paving", ground);
   box(-4.81, -0.055, 9.57, 2.1, 0.1, 9.7, "paving", ground);
   box(-6.07, -0.066, 6.11, 2.38, 0.096, 2.31, "paving", ground);
@@ -36,32 +76,30 @@ export function landscape(w) {
     X + pw / 2 + 0.08,
     Z + pd / 2 + 0.08,
   );
-  const water = new T.Mesh(
-    new T.PlaneGeometry(pw, pd),
-    new T.ShaderMaterial({
-      uniforms: { time: { value: 0 }, night: { value: 0 } },
-      vertexShader:
-        "varying vec3 world;void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}",
-      fragmentShader: `varying vec3 world;uniform float time;uniform float night;
-    void main(){vec2 p=world.xz;float t=time*.36;
-      float a=sin(p.x*7.+sin(p.y*8.+t)*1.3+t)+sin(p.y*7.-p.x*2.-t);
-      float b=sin(p.y*11.+cos(p.x*5.-t)*1.7)+sin(p.x*10.+p.y*4.+t);
-      float lace=pow(max(0.,1.-abs(a)*.69),7.)*.24+pow(max(0.,1.-abs(b)*.73),9.)*.14;
-      float wave=sin(p.y*4.3+p.x*2.+t+sin(p.x*5.))*.5+.5;
-      vec3 day=mix(vec3(.018,.28,.31),vec3(.06,.53,.54),wave*.43+smoothstep(7.,11.,p.y)*.45);
-      vec3 dark=vec3(.02,.23,.27)+vec3(.04,.31,.32)*exp(-abs(p.y-7.2)*.80)*(.40+.60*pow(cos(p.x*1.14),8.));
-      gl_FragColor=vec4(mix(day,dark,night)+lace*vec3(.35,.52,.45)*(1.-night*.59),1.);
-      #include <colorspace_fragment>
-    }`,
-    }),
-  );
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(X, 0.008, Z);
-  w.scene.add(water);
-  water.userData.tag = "water";
-  w.pickables.push(water);
-  for (const x of [5.21, 7.99, 10.77])
-    box(x, 0.061, Z - pd / 2 + 0.11, 0.27, 0.055, 0.04, "aqua");
+  const water = poolSurface(w, pw, pd, X, Z);
+  box(X, -1.45, Z, pw, 0.12, pd, "tile");
+  for (const z of [Z - pd / 2, Z + pd / 2])
+    box(X, -0.68, z, pw, 1.43, 0.12, "tile");
+  for (const x of [X - pw / 2, X + pw / 2])
+    box(x, -0.68, Z, 0.12, 1.43, pd, "tile");
+  for (let i = 0; i < 3; i++)
+    box(
+      11.9 - i * 0.24,
+      -0.84 - i * 0.15,
+      10.48,
+      0.46,
+      1.18 - i * 0.28,
+      1.18,
+      "tile",
+    );
+  for (const x of [5.21, 7.99, 10.77]) {
+    add("cylinder", x, -0.53, 7.249, 0.2, 0.027, 0.2, "rail", {
+      rot: [Math.PI / 2, 0, 0],
+    });
+    add("cylinder", x, -0.53, 7.267, 0.154, 0.018, 0.154, "aqua", {
+      rot: [Math.PI / 2, 0, 0],
+    });
+  }
   // Pergola with deep beams, repeated battens and a six-place dining table.
   for (const x of [-1.76, 4.82])
     for (const z of [5.03, 7.73]) {
@@ -71,7 +109,9 @@ export function landscape(w) {
   for (const z of [5.02, 7.73]) box(1.53, 2.91, z, 7.02, 0.23, 0.18, "teak");
   for (let i = 0; i < 24; i++)
     box(-1.88 + i * 0.296, 3.066, 6.37, 0.092, 0.13, 3.19, "teak");
-  box(1.38, 0.78, 6.54, 2.32, 0.11, 0.84, "oak");
+  for (let i = 0; i < 7; i++)
+    add("round", 1.38, 0.78, 6.18 + i * 0.119, 2.32, 0.074, 0.114, "teak");
+  add("bowl", 1.41, 0.822, 6.52, 0.38, 0.085, 0.38, "pot");
   block(0, 0.22, 6.12, 2.54, 6.96);
   for (const x of [0.53, 2.23]) box(x, 0.39, 6.54, 0.115, 0.76, 0.62, "teak");
   for (let i = 0; i < 3; i++)
@@ -79,7 +119,11 @@ export function landscape(w) {
       const x = 0.53 + i * 0.85,
         z = 6.54 + side * 0.68;
       box(x, 0.46, z, 0.51, 0.1, 0.47, "teak");
-      box(x, 0.73, z + side * 0.2, 0.49, 0.43, 0.075, "teak");
+      add(cushion, x, 0.535, z, 0.48, 0.105, 0.46, "linen");
+      for (let j = 0; j < 3; j++)
+        box(x, 0.65 + j * 0.076, z + side * 0.21, 0.48, 0.058, 0.045, "teak");
+      for (const dx of [-0.199, 0.199])
+        box(x + dx, 0.65, z + side * 0.21, 0.041, 0.44, 0.038, "teak");
       for (const dx of [-0.18, 0.18])
         for (const dz of [-0.16, 0.16])
           box(x + dx, 0.23, z + dz, 0.048, 0.43, 0.048, "teak");
@@ -88,13 +132,21 @@ export function landscape(w) {
   for (const x of [5.2, 7.28, 9.36, 11.44]) {
     const z = 12.02;
     box(x, 0.26, z, 0.81, 0.13, 1.76, "teak");
-    add("round", x, 0.37, z - 0.23, 0.76, 0.12, 1.21, "linen");
-    add("round", x, 0.59, z + 0.55, 0.76, 0.12, 0.87, "linen", {
+    add(cushion, x, 0.37, z - 0.23, 0.76, 0.12, 1.21, "linen");
+    add(cushion, x, 0.59, z + 0.55, 0.76, 0.12, 0.87, "linen", {
       rot: [-0.57, 0, 0],
     });
     for (const dx of [-0.3, 0.3])
       for (const dz of [-0.62, 0.62])
         box(x + dx, 0.14, z + dz, 0.088, 0.27, 0.088, "teak");
+    for (const dx of [-0.31, 0.31]) {
+      box(x + dx, 0.49, z + 0.54, 0.062, 0.07, 0.87, "teak", {
+        rot: [-0.57, 0, 0],
+      });
+      add("cylinder", x + dx, 0.13, z + 0.72, 0.21, 0.057, 0.21, "teak", {
+        rot: [0, 0, Math.PI / 2],
+      });
+    }
     block(0, x - 0.42, z - 0.86, x + 0.42, z + 0.91);
   }
   for (const x of [-3.88, -1.7, 4.79]) {
@@ -102,8 +154,20 @@ export function landscape(w) {
     box(x, 2.04, 5.012, 0.11, 0.064, 0.13, "glow");
     w.fixtures.push([x, 2.14, 5.3, 8]);
   }
-  for (const x of [-11.16, -5.44, -3.82]) {
-    box(x, 1.49, 14.65, 0.12, 0.26, 0.08, "glow");
+  for (const x of [-10.99, -6.27, -5.27]) {
+    box(x, 1.86, 4.95, 0.137, 0.315, 0.14, "bronze");
+    box(x, 1.996, 4.974, 0.114, 0.028, 0.125, "glow");
+    box(x, 1.722, 4.974, 0.114, 0.028, 0.125, "glow");
+    w.fixtures.push([x, 1.86, 5.27, 8]);
+  }
+  for (const x of [-1.53, 4.61]) {
+    box(x, 2.78, 7.63, 0.18, 0.055, 0.12, "glow");
+    w.fixtures.push([x, 2.66, 7.59, 4]);
+  }
+  for (const x of [-11.16, -6.29, -5.44, -3.82]) {
+    box(x, 1.47, 14.666, 0.159, 0.28, 0.1, "bronze");
+    box(x, 1.47, 14.722, 0.105, 0.163, 0.025, "glow");
+    box(x, 1.47, 14.737, 0.124, 0.026, 0.029, "bronze");
     w.fixtures.push([x, 1.46, 14.1, 5]);
   }
   for (const [x, z] of [
@@ -129,7 +193,7 @@ export function landscape(w) {
       ),
     );
     add(
-      branchGeo,
+      r > 0.25 ? trunkGeo : branchGeo,
       (a[0] + b[0]) / 2,
       (a[1] + b[1]) / 2,
       (a[2] + b[2]) / 2,
@@ -143,7 +207,18 @@ export function landscape(w) {
   function tree(x, z, s, orange = false, collides = true) {
     const y0 = -0.06;
     const trunk = [x + s * 0.1, s * 1.28, z + s * 0.05];
-    stick([x, y0, z], trunk, s * 0.39);
+    const fork = [x - s * 0.1, s * 0.7, z + s * 0.04];
+    stick([x, y0, z], fork, s * (orange ? 0.37 : 0.56));
+    stick(fork, trunk, s * (orange ? 0.3 : 0.43));
+    if (!orange)
+      for (let j = 0; j < 4; j++) {
+        const a = j * 1.63;
+        stick(
+          [x + Math.sin(a) * s * 0.38, y0, z + Math.cos(a) * s * 0.36],
+          fork,
+          s * 0.21,
+        );
+      }
     if (collides)
       block(0, x - s * 0.18, z - s * 0.18, x + s * 0.18, z + s * 0.18);
     for (let i = 0; i < 8; i++) {
@@ -151,10 +226,16 @@ export function landscape(w) {
         r = range(0.61, 1.13) * s;
       const tip = [
         x + Math.cos(a) * r,
-        s * range(1.71, 2.44),
+        s * range(1.73, 2.73),
         z + Math.sin(a) * r,
       ];
-      stick(trunk, tip, s * 0.18);
+      const elbow = [
+        x + Math.cos(a + 0.29) * r * 0.6,
+        s * range(1.32, 1.65),
+        z + Math.sin(a + 0.29) * r * 0.6,
+      ];
+      stick(i % 3 === 0 ? fork : trunk, elbow, s * 0.23);
+      stick(elbow, tip, s * 0.145);
       for (let j = 0; j < 4; j++) {
         const angle = range(0, 6.28),
           dx = Math.cos(angle) * s * 0.48,
@@ -172,12 +253,20 @@ export function landscape(w) {
             ox,
             oy,
             oz,
-            range(0.92, 1.34) * s,
-            range(0.69, 1.09) * s,
+            range(0.7, 1.12) * s,
+            range(0.66, 1.05) * s,
             1,
-            orange ? "citrusSpray" : "oliveSpray",
+            l === 6
+              ? orange
+                ? "citrusDetail"
+                : "oliveDetail"
+              : orange
+                ? "citrusSpray"
+                : "oliveSpray",
             {
               ...outside,
+              cluster: x + "/" + z,
+              shadow: l !== 6,
               rot: [range(-0.88, 0.88), range(0, 6.28), range(-0.97, 0.97)],
             },
           );
@@ -211,28 +300,25 @@ export function landscape(w) {
   ])
     tree(x, z, s, c);
   function herb(x, z, s, lavender) {
-    for (let i = 0; i < 11; i++) {
-      const a = i * 2.4,
-        r = range(0.02, 0.37) * s,
-        sz = range(0.27, 0.56) * s;
-      const xx = x + Math.sin(a) * r,
-        zz = z + Math.cos(a) * r;
-      add(tuft, xx, sz * 0.5 - 0.045, zz, 0.21 * s, sz, 0.21 * s, "herb", {
-        ...outside,
-        rot: [Math.cos(a) * 0.26, 0, Math.sin(a) * 0.26],
-      });
-      if (lavender)
-        add(
-          leafGeo,
-          xx,
-          sz - 0.044,
-          zz,
-          0.072 * s,
-          0.156 * s,
-          0.072 * s,
-          "bloom",
-          outside,
-        );
+    const species = lavender ? "lavender" : "rosemary",
+      h = s * range(0.34, 0.55);
+    const theta = range(0, 6.28);
+    for (let i = 0; i < 4; i++) {
+      const angle = theta + (i * Math.PI) / 4;
+      add(
+        spray,
+        x + 0.045 * Math.sin(angle),
+        h * 0.46 - 0.035,
+        z + 0.045 * Math.cos(angle),
+        h * 1.46,
+        h,
+        1,
+        species,
+        {
+          ...outside,
+          rot: [0.11 * Math.sin(angle), angle, 0.09 * Math.cos(angle)],
+        },
+      );
     }
   }
   for (const [cx, cz, a, b, n] of [
@@ -243,6 +329,15 @@ export function landscape(w) {
     [-2.15, 9.36, 3.4, 1.5, 31],
     [8, -6.98, 6, 2, 39],
   ]) {
+    for (let i = 0; i < Math.round(n / 3); i++) {
+      const px = cx + range(-a / 2, a / 2),
+        pz = cz + range(-b / 2, b / 2),
+        r = range(0.048, 0.15);
+      add(leafGeo, px, -0.069, pz, r * 1.7, r * 0.92, r, "slab", {
+        ...outside,
+        rot: [0.31, range(0, 6.28), 0.19],
+      });
+    }
     for (let i = 0; i < n; i++)
       herb(
         cx + range(-a / 2, a / 2),
@@ -257,21 +352,23 @@ export function landscape(w) {
     [-5.26, 6.13, 0.49],
   ]) {
     add("jar", x, -0.01, z, s, s, s, "pot");
-    for (let i = 0; i < 8; i++)
+    for (let i = 0; i < 13; i++) {
+      const a = i * 2.39;
       add(
-        leafGeo,
-        x + range(-0.2, 0.2),
-        s + 0.17 + rand() * 0.28,
-        z + range(-0.16, 0.16),
-        0.22,
-        0.59,
-        0.22,
-        "leaf",
-        outside,
+        spray,
+        x + 0.085 * Math.cos(a),
+        s + 0.097,
+        z + 0.085 * Math.sin(a),
+        s * 0.8,
+        s * 0.85,
+        1,
+        "rosemary",
+        { ...outside, rot: [0.24 * Math.cos(a), a, 0.23 * Math.sin(a)] },
       );
+    }
   }
   box(0, -0.17, 16.0, 126, 0.19, 3.25, "road", ground);
-  box(-0.5, -0.69, 3.55, 29.3, 0.51, 27.1, "soil", outside);
+
   // The plot blends into a sloping olive grove. Terrain stays below every walkable floor.
   const land = new T.PlaneGeometry(168, 160, 65, 58);
   land.rotateX(-Math.PI / 2);
@@ -286,16 +383,17 @@ export function landscape(w) {
     );
     return (
       -0.23 -
-      edge * (0.28 + 0.12 * Math.sin(x * 0.071)) +
-      Math.min(edge * 0.13, 1.25) * Math.sin(z * 0.18 + x * 0.12)
+      edge * (0.145 + 0.07 * Math.sin(x * 0.071)) +
+      Math.min(edge * 0.15, 2.45) * Math.sin(z * 0.18 + x * 0.12)
     );
   }
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i),
       z = pos.getZ(i);
     pos.setY(i, terrainY(x, z));
+    land.attributes.uv.setXY(i, x / 12, z / 12);
     tone
-      .set(0xa6a27c)
+      .set(0xdacdb4)
       .offsetHSL(
         Math.sin(x * 0.09) * 0.012,
         Math.cos(z * 0.13) * 0.045,
@@ -303,11 +401,30 @@ export function landscape(w) {
       );
     colors.push(tone.r, tone.g, tone.b);
   }
+  // The terrain is hidden below the plot. Exclude its central triangles from the basin.
+  const triangles = [],
+    index = land.index.array;
+  for (let i = 0; i < index.length; i += 3) {
+    const verts = [index[i], index[i + 1], index[i + 2]];
+    if (
+      verts.every(
+        (v) =>
+          pos.getX(v) > -15 &&
+          pos.getX(v) < 14.8 &&
+          pos.getZ(v) > -9.9 &&
+          pos.getZ(v) < 15.8,
+      )
+    )
+      continue;
+    triangles.push(...verts);
+  }
+  land.setIndex(triangles);
   land.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   land.computeVertexNormals();
   const terrain = new T.Mesh(
     land,
-    new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }),
+    w.mats?.hillside ??
+      new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }),
   );
   terrain.receiveShadow = true;
   w.scene.add(terrain);
@@ -326,5 +443,5 @@ export function landscape(w) {
         rot: [0, angle, 0],
       });
   }
-  return water.material.uniforms;
+  return water;
 }

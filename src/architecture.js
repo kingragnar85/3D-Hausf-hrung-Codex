@@ -1,8 +1,11 @@
+import { PlaneGeometry } from "three";
+import { curtain } from "./upholstery.js";
 import { FLOOR } from "./world.js";
 import { opening } from "./openings.js";
 
 export function architecture(w) {
   const { box, block } = w;
+  const foliage = new PlaneGeometry(1, 1);
   function wall(
     axis,
     at,
@@ -21,6 +24,47 @@ export function architecture(w) {
         y = level * FLOOR + (low + high) / 2;
       if (axis === "x") box(mid, y, at, b - a, high - low, thick, mat, { tag });
       else box(at, y, mid, thick, high - low, b - a, mat, { tag });
+      if (axis === "x" && at === 4.8 && level === 0 && mat === "stone")
+        box(
+          mid,
+          y,
+          at - thick / 2 - 0.014,
+          b - a,
+          high - low,
+          0.027,
+          "plaster",
+          { tag },
+        );
+      if (
+        collision &&
+        mat === "plaster" &&
+        low === 0 &&
+        high > 1 &&
+        tag === "house"
+      ) {
+        if (axis === "x")
+          box(
+            mid,
+            0.051 + level * FLOOR,
+            at,
+            b - a,
+            0.102,
+            thick + 0.025,
+            "slab",
+            { tag },
+          );
+        else
+          box(
+            at,
+            0.051 + level * FLOOR,
+            mid,
+            thick + 0.025,
+            0.102,
+            b - a,
+            "slab",
+            { tag },
+          );
+      }
       if (collision) {
         if (axis === "x") block(level, a, at - thick / 2, b, at + thick / 2);
         else block(level, at - thick / 2, a, at + thick / 2, b);
@@ -78,13 +122,13 @@ export function architecture(w) {
     6,
     0,
     [
-      [-1.85, 3.2, "lounge-slide", "slider"],
-      [2, 3.55, "dining-slide", "slider"],
+      [-1.85, 3.2, "lounge-slide", "slider", 0, 2.61],
+      [2, 3.55, "dining-slide", "slider", 0, 2.61],
     ],
     "stone",
   );
   wall("x", -4.8, -6, 6, 0, [
-    [-4.9, 2.25, "guest-back", "window", 0.92, 1.25],
+    [-1.62, 1.52, "guest-back", "window", 1.15, 1.1],
     [2.65, 1.75, "shower-window", "window", 1.62, 0.68],
   ]);
   wall("z", -6, -4.8, 4.8, 0, [
@@ -92,7 +136,7 @@ export function architecture(w) {
     [3.24, 1.25, "garage-link"],
   ]);
   wall("z", 6, -4.8, 4.8, 0, [
-    [0.28, 2.5, "kitchen-window", "window", 1.06, 1.25],
+    [0.22, 3.4, "kitchen-window", "window", 1.07, 1.42],
   ]);
   wall("x", -1.05, -6, 6, 0, [
     [-2.5, 1.25, "guest-door"],
@@ -113,8 +157,8 @@ export function architecture(w) {
   wall("x", -1.4, -11.2, -6, 0, [], "plaster", 2.94);
   box(-8.6, 2.99, 1.7, 5.52, 0.23, 6.56, "roof", { tag: "house" });
   wall("x", 4.8, -6, 6, 1, [
-    [-3.79, 3.1, "master-slide", "slider"],
-    [0.85, 3.85, "twin-slide", "slider"],
+    [-3.79, 3.1, "master-slide", "slider", 0, 2.61],
+    [0.85, 3.85, "twin-slide", "slider", 0, 2.61],
   ]);
   wall("x", -4.8, -6, 6, 1, [
     [-3.1, 1.6, "landing-window", "window", 1.02, 1.25],
@@ -130,7 +174,7 @@ export function architecture(w) {
     "stone",
   );
   wall("z", 6, -4.8, 4.8, 1, [
-    [1.46, 1.55, "twin-window", "window", 0.98, 1.32],
+    [3.44, 1.17, "twin-window", "window", 0.59, 2.03],
   ]);
   wall("x", -0.14, -4.36, 6, 1, [
     [-2.65, 1.24, "master-door"],
@@ -146,6 +190,16 @@ export function architecture(w) {
     box(0, 6.77, z, 12.25, 0.25, 0.19, "plaster", { tag: "house" });
   for (const x of [-6.03, 6.03])
     box(x, 6.77, 0, 0.19, 0.25, 9.7, "plaster", { tag: "house" });
+  // The deep eave and limestone side returns frame the shared upper loggia.
+  box(0, 6.56, 5.75, 12.37, 0.265, 2.01, "plaster", { tag: "house" });
+  box(0, 6.705, 6.69, 12.41, 0.054, 0.21, "slab", { tag: "house" });
+  for (const x of [-5.91, 5.91]) {
+    box(x, 4.87, 5.64, 0.225, 3.24, 1.77, "stone", { tag: "house" });
+    block(1, x - 0.113, 4.76, x + 0.113, 6.53);
+  }
+  for (const z of [-4.84, 4.84])
+    box(0, 6.909, z, 12.31, 0.048, 0.29, "slab", { tag: "house" });
+  box(-8.6, 3.14, 4.86, 5.54, 0.085, 0.29, "slab", { tag: "house" });
   // A full-height limestone pier ties the two floors together beside the entrance.
   box(-5.09, 3.34, 4.94, 1.76, 6.65, 0.18, "stone", { tag: "house" });
   box(-5.09, 6.71, 4.94, 1.82, 0.12, 0.25, "roof", { tag: "house" });
@@ -155,42 +209,65 @@ export function architecture(w) {
     box(x, 4.72, 5.025, 0.11, 0.08, 0.08, "glow", { tag: "house" });
     w.fixtures.push([x, 4.72, 5.27, 8]);
   }
-  for (const [x, width] of [
-    [-2.24, 3.1],
-    [2.78, 3.85],
-  ]) {
-    for (const sign of [-1, 1])
-      for (let i = 0; i < 6; i++) {
-        const xx = x + sign * (width / 2 - 0.055 - i * 0.055);
+  function drapery(x, z, width, h, level, angle = 0) {
+    const tag = { tag: "house", rot: [0, angle, 0] },
+      c = Math.cos(angle),
+      s = Math.sin(angle);
+    const y = level * FLOOR;
+    box(x, y + h + 0.052, z, width + 0.3, 0.045, 0.055, "bronze", tag);
+    for (const sign of [-1, 1]) {
+      const along = sign * (width / 2 - 0.16);
+      w.add(
+        curtain(0.41, h, sign * 0.63),
+        x + c * along,
+        y + 0.048,
+        z - s * along,
+        1,
+        1,
+        1,
+        "linen",
+        tag,
+      );
+      for (let j = 0; j < 6; j++) {
+        const a = along + (j - 2.5) * 0.064;
         box(
-          xx,
-          FLOOR + 1.18,
-          4.58 + Math.sin(i * 1.6) * 0.04,
-          0.063,
-          2.24,
-          0.037,
-          i % 2 ? "linen" : "fabric",
-          { tag: "house" },
+          x + c * a,
+          y + h + 0.015,
+          z - s * a,
+          0.018,
+          0.077,
+          0.016,
+          "rail",
+          tag,
         );
       }
+    }
   }
+  drapery(-2.24, 4.54, 3.1, 2.7, 1);
+  drapery(2.78, 4.54, 3.85, 2.7, 1);
+  drapery(-0.25, 4.53, 3.22, 2.7, 0);
+  drapery(3.77, 4.53, 3.55, 2.7, 0);
+  drapery(-5.73, -2.88, 2.47, 2.55, 0, -Math.PI / 2);
   for (const [x, z] of [
     [-5.3, 6.21],
     [5.5, 6.19],
   ]) {
     w.add("jar", x, FLOOR, z, 0.5, 0.53, 0.5, "paving");
     box(x, FLOOR + 0.75, z, 0.055, 0.59, 0.055, "bark");
-    for (let i = 0; i < 13; i++)
+    for (let i = 0; i < 16; i++) {
+      const angle = i * 2.39;
       w.add(
-        "sphere",
-        x + 0.19 * Math.cos(i * 2.39),
-        FLOOR + 0.88 + 0.14 * Math.sin(i),
-        z + 0.17 * Math.sin(i * 2.39),
-        0.28,
-        0.37,
-        0.22,
-        "olive",
+        foliage,
+        x + 0.14 * Math.cos(angle),
+        FLOOR + 0.83 + 0.13 * Math.sin(i),
+        z + 0.14 * Math.sin(angle),
+        0.49,
+        0.48,
+        1,
+        "oliveSpray",
+        { rot: [-0.25 + Math.cos(i) * 0.45, angle, Math.sin(i) * 0.3] },
       );
+    }
     block(1, x - 0.24, z - 0.24, x + 0.24, z + 0.24);
   }
   const stairFront = 2.74,
@@ -268,6 +345,7 @@ export function architecture(w) {
   // Roadside boundary opens at both gates.
   const boundary = (a, b) => {
     box((a + b) / 2, 0.56, 14.4, b - a, 1.12, 0.36, "stone");
+    box((a + b) / 2, 1.145, 14.4, b - a, 0.069, 0.405, "slab");
     block(0, a, 14.22, b, 14.58);
   };
   boundary(-15, -11.0);

@@ -1,0 +1,19 @@
+Villa Kreta · Herkunft der Bild- und Modelldaten
+
+Rooitou Park von Poly Haven, CC0 1.0. Das lokale HDR-Bild terrace-light.hdr ist eine auf 512 × 256 Pixel verkleinerte, farblich neutralisierte Fassung. Der sehr helle Sonnenkern ist für die Kombination mit der dynamischen Sonne begrenzt.
+https://polyhaven.com/a/rooitou_park
+https://github.com/pmndrs/drei-assets/blob/master/hdri/rooitou_park_1k.hdr
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Fabric Pattern 07 von Poly Haven, CC0 1.0. weave-normal.jpg ist die OpenGL-Normalkarte. weave-arm.jpg liefert aus dem grünen Kanal die Rauheit. Beide Dateien stammen aus der Assetkopie der Godot-Demos. Die Garnfarbe wurde im Projekt festgelegt.
+https://polyhaven.com/a/fabric_pattern_07
+https://github.com/godotengine/godot-demo-projects/tree/master/3d/soft_body_physics/textures/polyhaven
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Das Projekt verwendet eigens generierte Bildvorlagen für Eiche/Teak, Travertin, Kies, Olivenrinde, Oliven- und Zitruszweige, Lavendel und Rosmarin. Die zugehörigen Relief- und Rauheitskarten für Holz, Stein und Kies sind aus den Bildvorlagen abgeleitet. Kalkputz, Gewebealbedo, Geländemischung und die beiden Lichtfelder wurden rechnerisch erzeugt. Bereitstellung im Projekt. Für diese eigenen Dateien wird keine fremde CC0-Lizenz beansprucht.
+
+Die vorhandenen Projektbilder crete.webp (Küstenpanorama), grove.webp (ferne Olivenbäume) und limestone.jpg (Mauerwerk) bilden die Grundlage für Hintergrund, entfernte Pflanzen und Naturstein. Die Winkelverteilung des Küstenpanoramas wurde an die gegenüberliegenden Sichtachsen von Außenübersicht und Balkon angepasst. Der Kunstdruck nutzt einen Ausschnitt aus dem ursprünglichen Projektpanorama.
+
+Baukörper, Einrichtung, Sanitärgegenstände und begehbare Außenanlage sind aus den zehn bereitgestellten Referenzen abgeleitete Projektmodelle. Die Original-PNGs im Repository und die daraus verkleinerten Referenzansichten stammen aus dem Benutzer-Upload. Die Vergleichsbilder „Vorher“ und „Überarbeitet“ sind Bildschirmaufnahmen der interaktiven Anwendung.
+
+Die Lizenztexte von Three.js, Lucide, Cormorant Garamond und DM Sans liegen im selben Ordner.

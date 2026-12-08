@@ -85,7 +85,7 @@ export function createUI(actions) {
           v.id +
           '" aria-current="' +
           (active === v.id) +
-          '"><img alt="" src="' +
+          '"><img alt="" decoding="async" fetchpriority="low" src="' +
           viewImage(v) +
           '"><b>' +
           v.name +
@@ -197,7 +197,7 @@ export function createUI(actions) {
       title +
       "</h2>" +
       (help
-        ? "<ul><li>Außenübersicht: links ziehen zum Drehen, rechts ziehen zum Verschieben. Das Mausrad zoomt.</li><li>Auf Augenhöhe: links ziehen zum Umschauen. Rechts gedrückt halten zum Gehen und Lenken.</li><li>Auf freien Boden klicken, mit dem Mausrad kleine Schritte machen oder die Pfeiltasten am Bildschirm halten.</li><li>Türen, Fenster und Tore aus der Nähe anklicken. Kurz auf Haus oder Treppe zeigen, um den Übergang zu wählen.</li></ul><label class='quality'>Grafikqualität <select id='quality'><option value='auto'>Automatisch</option><option value='eco'>Sparsam</option></select></label>"
+        ? "<ul><li>Außenübersicht: links ziehen zum Drehen, rechts ziehen zum Verschieben. Das Mausrad zoomt.</li><li>Auf Augenhöhe: links ziehen zum Umschauen. Rechts gedrückt halten zum Gehen und Lenken.</li><li>Auf freien Boden klicken, mit dem Mausrad kleine Schritte machen oder die Pfeiltasten am Bildschirm halten.</li><li>Türen, Fenster und Tore aus der Nähe anklicken. Kurz auf Haus oder Treppe zeigen, um den Übergang zu wählen.</li></ul><label class='quality'>Grafikqualität <select id='quality'><option value='standard'>Standard</option><option value='high'>Hoch</option><option value='ultra'>Ultra</option><option value='auto'>Automatisch</option><option value='eco'>Sparsam</option></select></label>"
         : "") +
       '<div class="dialog-actions">' +
       (help ? "" : '<button id="no">Nein</button>') +

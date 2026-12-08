@@ -31,8 +31,8 @@ export const views = [
     group: "Obergeschoss",
     image: 8,
     level: 1,
-    point: [-1.03, 3.64],
-    look: [-2.21, 1.52],
+    point: [-0.42, 0.34],
+    look: [-2.44, 3.1],
   },
   {
     id: "spa",
@@ -84,8 +84,8 @@ export const views = [
     group: "Obergeschoss",
     image: 9,
     level: 1,
-    point: [2.4, 3.64],
-    look: [3.92, 1.49],
+    point: [0.44, 0.36],
+    look: [3.48, 2.61],
   },
   {
     id: "garden",

@@ -6,8 +6,8 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 export const FLOOR = 3.25;
 const cube = new T.BoxGeometry(1, 1, 1);
 const round = new RoundedBoxGeometry(1, 1, 1, 2, 0.1);
-const sphere = new T.SphereGeometry(0.5, 16, 12);
-const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 20);
+const sphere = new T.SphereGeometry(0.5, 24, 16);
+const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 48);
 const jar = new T.LatheGeometry(
   [
     [0.2, 0],
@@ -22,7 +22,7 @@ const jar = new T.LatheGeometry(
     [0.25, 1],
     [0.25, 0.84],
   ].map((p) => new T.Vector2(...p)),
-  20,
+  40,
 );
 const bowl = new T.LatheGeometry(
   [
@@ -51,71 +51,138 @@ export function createWorld(scene, manager) {
     parts = [],
     pickables = [];
   const texLoader = new T.TextureLoader(manager);
-  for (const [name, color, texture] of [
-    ["plaster", 0xf3e7d2],
-    ["stone", 0xffffff, "limestone"],
-    ["paving", 0xffffff, "travertine"],
-    ["oak", 0xffffff, "oak"],
-    ["teak", 0xb48353, "oak"],
-    ["bronze", 0x594a3c],
-    ["rail", 0x988b72],
-    ["roof", 0xe8deca],
-    ["gate", 0x514f48],
-    ["fabric", 0xe9ddc9],
-    ["olive", 0x87906a],
-    ["blue", 0x849ca8],
-    ["white", 0xf4eee2],
-    ["screen", 0x272d2c],
-    ["brass", 0xb3905b],
-    ["soil", 0xaa9272],
-    ["grass", 0x9c9b6c],
-    ["road", 0x92948c],
-    ["bark", 0x796f51],
-    ["leaf", 0x708052],
-    ["leafLight", 0x929e76],
-    ["citrus", 0x4a703f],
-    ["citrusLight", 0x67864d],
-    ["orange", 0xe79529],
-    ["herb", 0x7d8964],
-    ["bloom", 0x9c84ac],
-    ["pot", 0xb48261],
-    ["water", 0x57b8b2],
-    ["mirror", 0xbbc5b8],
-    ["linen", 0xf7eedb],
+  const textures = new Map();
+  function texture(file, color = false) {
+    if (!textures.has(file)) {
+      const t = texLoader.load(assetUrl("textures/" + file));
+      t.wrapS = t.wrapT = T.RepeatWrapping;
+      t.colorSpace = color ? T.SRGBColorSpace : T.NoColorSpace;
+      t.anisotropy = 8;
+      textures.set(file, t);
+    }
+    return textures.get(file);
+  }
+  for (const [name, color, tile, metres, relief, rough] of [
+    ["plaster", 0xf0dfc6, "lime", 1.15, 0.12, 0.98],
+    ["stone", 0xfbf3e7, "limestone", 2.45, 0.9, 0.95],
+    ["paving", 0xf7f2e9, "travertine", 2.42, 0.47, 0.83],
+    ["slab", 0xfff7e9, "slab", 1.25, 0.31, 0.62],
+    ["oak", 0xf7e7ce, "oak", 1.13, 0.32, 0.76],
+    ["teak", 0xc3a17b, "oak", 1.38, 0.48, 0.85],
+    ["bronze", 0x56493a],
+    ["rail", 0x8c806c],
+    ["roof", 0xe7d9c4, "lime", 1.1, 0.22, 0.93],
+    ["gate", 0x716c62],
+    ["fabric", 0xd7c8b3],
+    ["olive", 0x858765],
+    ["blue", 0x8296a0],
+    ["white", 0xf6f1e7],
+    ["screen", 0x151b1c],
+    ["brass", 0xba9464],
+    ["soil", 0xb9a68c],
+    ["grass", 0xefebce, "gravel", 1.17, 0.7, 0.97],
+    ["road", 0x7d7a70, "lime", 1.75, 0.7, 0.98],
+    ["bark", 0xd2c7af, "bark", 1, 0.8, 0.97],
+    ["leaf", 0x71805c],
+    ["leafLight", 0x9ca58a],
+    ["citrus", 0x526d3e],
+    ["citrusLight", 0x6f874d],
+    ["orange", 0xf09828],
+    ["herb", 0x879473],
+    ["bloom", 0x9980aa],
+    ["pot", 0xb48b6e],
+    ["water", 0x50a7a5],
+    ["mirror", 0xb5bfba],
+    ["linen", 0xece3d3],
+    ["rug", 0xc3b194],
+    ["seam", 0xb4a48d],
+    ["tile", 0xabdbd6, "slab", 0.8, 0.22, 0.57],
   ]) {
-    const m = new T.MeshStandardMaterial({ color, roughness: 0.82 });
-    mats[name] = m;
-    if (texture) {
-      const map = texLoader.load(assetUrl("textures/" + texture + ".jpg"));
-      map.wrapS = map.wrapT = T.RepeatWrapping;
-      map.colorSpace = T.SRGBColorSpace;
-      map.anisotropy = 4;
-      m.map = map;
+    const m = (mats[name] = new T.MeshStandardMaterial({
+      color,
+      roughness: rough ?? 0.76,
+    }));
+    m.name = name;
+    if (tile) {
+      m.map = texture(tile + ".jpg", true);
+      m.normalMap = texture(tile + "-n.webp");
+      m.roughnessMap = texture(tile + "-r.webp");
+      m.normalScale.setScalar(relief);
+      m.userData.metres = metres;
     }
   }
+  for (const name of ["fabric", "linen", "olive", "blue", "rug", "seam"]) {
+    const m = mats[name];
+    m.map = texture("woven.jpg", true);
+    m.normalMap = texture("weave-normal.jpg");
+    m.roughnessMap = texture("weave-arm.jpg");
+    m.normalScale.setScalar(name === "rug" ? 0.75 : 0.38);
+    m.userData.metres = name === "rug" ? 0.42 : 0.29;
+    m.roughness = 0.98;
+  }
+  for (const [name, metalness, roughness] of [
+    ["bronze", 0.72, 0.38],
+    ["gate", 0.36, 0.51],
+    ["rail", 0.83, 0.3],
+    ["brass", 0.82, 0.29],
+    ["white", 0.02, 0.21],
+    ["mirror", 0.99, 0.09],
+    ["screen", 0.28, 0.19],
+    ["pot", 0.04, 0.59],
+  ])
+    Object.assign(mats[name], { metalness, roughness });
   for (const [name, file] of [
-    ["oliveSpray", "olive-leaves"],
-    ["citrusSpray", "orange-leaves"],
-    ["grove", "grove"],
+    ["oliveSpray", "olive-leaves.png"],
+    ["citrusSpray", "orange-leaves.png"],
+    ["lavender", "lavender.webp"],
+    ["rosemary", "rosemary.webp"],
+    ["grove", "grove.webp"],
   ]) {
-    const map = texLoader.load(
-      assetUrl("textures/" + file + (file === "grove" ? ".webp" : ".png")),
-    );
-    map.colorSpace = T.SRGBColorSpace;
     mats[name] = new T.MeshStandardMaterial({
-      map,
+      name,
+      map: texture(file, true),
       side: T.DoubleSide,
-      alphaTest: 0.43,
+      alphaTest: 0.39,
+      alphaToCoverage: true,
       roughness: 0.88,
     });
   }
-  mats.glass = new T.MeshStandardMaterial({
-    color: 0xbcd8d7,
+  for (const [name, color] of [
+    ["oliveSpray", 0xa2b38a],
+    ["grove", 0xb4bd98],
+    ["citrusSpray", 0xb0ba95],
+    ["lavender", 0xb2b998],
+    ["rosemary", 0xabb98d],
+  ])
+    mats[name].color.set(color);
+  mats.hillside = new T.MeshStandardMaterial({
+    map: texture("hillside.webp", true),
+    vertexColors: true,
+    roughness: 1,
+  });
+  for (const name of ["oliveDetail", "citrusDetail"]) {
+    mats[name] =
+      mats[name === "oliveDetail" ? "oliveSpray" : "citrusSpray"].clone();
+    mats[name].name = name;
+  }
+  mats.print = new T.MeshStandardMaterial({
+    map: texture("print.webp", true),
+    roughness: 0.96,
+  });
+  for (const n of ["fabric", "linen", "olive", "blue", "rug"])
+    mats[n].side = T.DoubleSide;
+  mats.glass = new T.MeshPhysicalMaterial({
+    name: "glass",
+    color: 0xa2c8bc,
+    metalness: 0.16,
+    roughness: 0.045,
     transparent: true,
-    opacity: 0.25,
-    roughness: 0.14,
-    side: T.DoubleSide,
+    opacity: 0.2,
+    side: T.FrontSide,
     depthWrite: false,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.4,
   });
   mats.glow = new T.MeshStandardMaterial({
     color: 0xffe6a8,
@@ -127,6 +194,7 @@ export function createWorld(scene, manager) {
     emissive: 0x68eceb,
     emissiveIntensity: 0.4,
   });
+  const detailMeshes = [];
   const textureCubes = new Map(),
     dummy = new T.Object3D();
   function add(shape, x, y, z, w, h, d, mat, options = {}) {
@@ -134,8 +202,16 @@ export function createWorld(scene, manager) {
     let sx = w,
       sy = h,
       sz = d;
-    if (geometry === cube && mats[mat]?.map) {
-      const key = [w, h, d].join("/");
+    if (geometry === cube && mats[mat]?.userData.metres) {
+      const metres = mats[mat].userData.metres;
+      const grain = mat === "oak" || mat === "teak";
+      const anchored =
+        !options.parent &&
+        !options.rot &&
+        ["plaster", "paving", "stone", "roof", "grass"].includes(mat);
+      const key = [w, h, d, metres, grain, ...(anchored ? [x, y, z] : [])].join(
+        "/",
+      );
       if (!textureCubes.has(key)) {
         const g = new T.BoxGeometry(w, h, d);
         const uv = g.attributes.uv;
@@ -143,7 +219,14 @@ export function createWorld(scene, manager) {
           const face = Math.floor(i / 4);
           const a = face < 2 ? d : w,
             b = face === 2 || face === 3 ? d : h;
-          uv.setXY(i, (uv.getX(i) * a) / 2.5, (uv.getY(i) * b) / 2.5);
+          const u = (uv.getX(i) * a) / metres,
+            v = (uv.getY(i) * b) / metres;
+          if (anchored) {
+            const originU = [-z, z, x, x, x, -x][face] - a / 2;
+            const originV = (face === 2 ? -z : face === 3 ? z : y) - b / 2;
+            uv.setXY(i, u + originU / metres, v + originV / metres);
+          } else if (grain && b > a) uv.setXY(i, v, -u);
+          else uv.setXY(i, u, v);
         }
         textureCubes.set(key, g);
       }
@@ -166,7 +249,13 @@ export function createWorld(scene, manager) {
     dummy.scale.set(sx, sy, sz);
     dummy.updateMatrix();
     const tag = options.tag || "solid";
-    const key = [geometry.uuid, mat, tag, options.shadow !== false].join("/");
+    const key = [
+      geometry.uuid,
+      mat,
+      tag,
+      options.shadow !== false,
+      options.cluster ?? "",
+    ].join("/");
     if (!batches.has(key))
       batches.set(key, {
         geometry,
@@ -201,6 +290,7 @@ export function createWorld(scene, manager) {
       const mesh = new T.InstancedMesh(geometry, mats[mat], matrices.length);
       matrices.forEach((v, i) => mesh.setMatrixAt(i, v));
       mesh.computeBoundingSphere();
+      if (mat.endsWith("Detail")) detailMeshes.push(mesh);
       mesh.userData.tag = tag;
       mesh.castShadow = shadow && mat !== "glass";
       mesh.receiveShadow = true;
@@ -221,6 +311,13 @@ export function createWorld(scene, manager) {
   return {
     scene,
     mats,
+    reflections: [],
+    updateDetail(camera) {
+      for (const mesh of detailMeshes)
+        mesh.visible =
+          camera.position.distanceTo(mesh.boundingSphere.center) <
+          27 + mesh.boundingSphere.radius;
+    },
     add,
     box: (...a) => add("cube", ...a),
     block,

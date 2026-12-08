@@ -727,3 +727,30 @@ dialog ul {
   border-radius: 4px;
   padding: 5px;
 }
+
+.photo-exit {
+  display: none;
+}
+.photograph #app,
+.photograph #stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.photograph #app > :not(#stage),
+.photograph #stage > :not(canvas):not(#loading) {
+  display: none;
+}
+.photograph .photo-exit {
+  display: block;
+  position: fixed;
+  z-index: 20;
+  right: 16px;
+  top: 16px;
+  padding: 0.55em 0.9em;
+  border-radius: 6px;
+  background: #18302be6;
+  color: white;
+  text-decoration: none;
+}
